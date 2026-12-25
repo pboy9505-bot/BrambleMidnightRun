@@ -44,4 +44,21 @@ The four suits also make Bramble big. A hit drops you from suit to big, then fro
 
 ## Music
 
-Traditional carols, arranged in code: Jingle Bells, God Rest Ye Merry Gentlemen, Deck the Halls, We Wish You a Merry Christmas.
+Every level has its own tune and none is used twice. All are traditional or in the public domain, arranged in code.
+
+| Level | Tune |
+| --- | --- |
+| 1 Lantern Woods | Jingle Bells |
+| 2 Skater Pond | Deck the Halls |
+| 3 Frostbite Hollow | God Rest Ye Merry Gentlemen |
+| 4 Crystal Climb | We Wish You a Merry Christmas |
+| 5 Pinetop Climb | O Christmas Tree |
+| 6 Blizzard Pass | Carol of the Bells |
+| 7 Toyworks | Jolly Old Saint Nicholas |
+| 8 Music Box Factory | Dance of the Sugar Plum Fairy |
+| 9 Sleigh Chase | Hark! The Herald Angels Sing |
+| 10 Aurora Bridge | The First Noel |
+| 11 Soot Works | We Three Kings |
+| 12 Rooftop Ruckus | Joy to the World |
+
+Title: Good King Wenceslas. Intro: Silent Night. Ending: O Come All Ye Faithful. The two boss themes and the bonus room tune are original to this game.

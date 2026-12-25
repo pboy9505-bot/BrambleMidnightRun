@@ -95,7 +95,9 @@ try{const s=JSON.parse(localStorage.getItem('bramble3')),o=JSON.parse(localStora
   else if(o&&o.gifts){const to=[0,2,4,6,11];save.best=o.best||0;save.open=to[Math.min(5,o.open)-1]+1;o.gifts.forEach((a,i)=>save.gifts[to[i]]=a||[])}}catch(e){}
 const store=()=>{try{localStorage.setItem('bramble3',JSON.stringify(save))}catch(e){}};
 
-/* ============ audio: traditional carols, arranged for chip bells ============ */
+/* ============ audio ============ */
+// Traditional and classical Christmas tunes, one per level, arranged here for chip bells.
+// snowman, soot and bonus are original to this game. No song is used in two places.
 let ac,master,mus,muted=false,song=null,next=0,pos=0;
 const N={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const hz=n=>{const m=/^([A-G])([#b]?)(\d)$/.exec(n);return 440*2**((N[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0)+(m[3]-4)*12-9)/12)};
@@ -104,6 +106,20 @@ const jbA='B4:2 B4:2 B4:4 B4:2 B4:2 B4:4 B4:2 D5:2 G4:3 A4:1 B4:8 C5:2 C5:2 C5:3
 const dhA='C5:3 Bb4:1 A4:2 G4:2 F4:2 G4:2 A4:2 F4:2 G4:1 A4:1 Bb4:1 G4:1 A4:3 G4:1 F4:2 E4:2 F4:4 ';
 const grA='E4:2 B4:2 B4:2 A4:2 G4:2 F#4:2 E4:2 D4:2 E4:2 F#4:2 G4:2 A4:2 ';
 const SONGS={
+ pine:{bpm:236,bar:12,n:P('R:10 C4:2 F4:3 F4:1 F4:4 G4:4 A4:3 A4:1 A4:6 A4:2 G4:2 A4:2 Bb4:4 E4:4 G4:4 F4:4 R:2 C4:2 F4:3 F4:1 F4:4 G4:4 A4:3 A4:1 A4:6 A4:2 G4:2 A4:2 Bb4:4 E4:4 G4:4 F4:4 R:2 C5:2 C5:2 A4:2 D5:6 C5:2 C5:2 Bb4:2 Bb4:6 Bb4:2 Bb4:2 G4:2 C5:6 Bb4:2 Bb4:2 A4:2 A4:6 C4:2 F4:3 F4:1 F4:4 G4:4 A4:3 A4:1 A4:6 A4:2 G4:2 A4:2 Bb4:4 E4:4 G4:4 F4:4 R:4'),ch:'F F F C F F F C F Bb Gm C F F F C F'.split(' ')},
+ bells:{bpm:270,bar:6,n:P('Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 C5:1 D5:1 Bb4:2 D5:2 D5:1 D5:1 C5:1 Bb4:1 A4:2 A4:1 A4:1 C5:1 Bb4:1 D5:2 D5:1 D5:1 C5:1 Bb4:1 A4:2 A4:1 A4:1 C5:1 Bb4:1 D4:1 E4:1 F#4:1 G4:1 A4:1 Bb4:1 C5:2 Bb4:2 A4:2 Bb4:2 A4:1 Bb4:1 G4:2 Bb4:2 A4:1 Bb4:1 G4:2'),ch:'Gm F Eb D Gm F Eb D Gm F Eb D Gm F Gm F D D Gm Gm'.split(' ')},
+ jolly:{bpm:230,bar:8,n:P('B4:2 B4:2 B4:2 B4:2 A4:2 A4:2 A4:4 G4:2 G4:2 G4:2 G4:2 B4:8 E4:2 E4:2 E4:2 E4:2 D4:2 D4:2 G4:4 A4:2 G4:2 A4:2 B4:2 A4:8 B4:2 B4:2 B4:2 B4:2 A4:2 A4:2 A4:4 G4:2 G4:2 G4:2 G4:2 B4:8 E4:2 E4:2 E4:2 E4:2 D4:2 D4:2 G4:4 A4:2 G4:2 A4:2 B4:2 G4:8'),ch:'G D C G C G D D G D C G C G D G'.split(' ')},
+ plum:{bpm:190,bar:8,n:P('R:2 G4:1 E4:1 G4:2 F#4:2 D#4:2 E4:2 D4:1 D4:1 D4:2 C#4:1 C#4:1 C#4:2 C4:1 C4:1 C4:2 B3:1 E4:1 C4:1 E4:1 B3:4 R:2 G4:1 E4:1 G4:2 F#4:2 C5:2 B4:2 G5:1 G5:1 G5:2 F#5:1 F#5:1 F#5:2 E5:1 E5:1 E5:2 D#5:1 F#5:1 E5:1 F#5:1 D#5:4 R:2 G4:1 E4:1 G4:2 F#4:2 D#4:2 E4:2 D4:1 D4:1 D4:2 C#4:1 C#4:1 C#4:2 C4:1 C4:1 C4:2 B3:1 E4:1 C4:1 E4:1 B3:4 R:2 B3:1 E4:1 D#4:2 F#4:2 A4:2 G4:2 F#4:1 F#4:1 F#4:2 G4:1 G4:1 G4:2 F#4:1 F#4:1 D#4:2 E4:2 E5:2 E4:4'),ch:'Em Em A B Em Am B B Em Em A B B Em B Em'.split(' ')},
+ hark:{bpm:205,bar:8,n:P('D4:2 G4:2 G4:3 F#4:1 G4:2 B4:2 B4:2 A4:2 D5:2 D5:2 D5:3 C5:1 B4:2 A4:2 B4:4 D4:2 G4:2 G4:3 F#4:1 G4:2 B4:2 B4:2 A4:2 D5:2 A4:2 A4:3 F#4:1 F#4:2 E4:2 D4:4 D5:2 D5:2 D5:2 G4:2 C5:2 B4:2 B4:2 A4:2 D5:2 D5:2 D5:2 G4:2 C5:2 B4:2 B4:2 A4:2 E5:2 E5:2 E5:2 D5:2 C5:2 B4:2 C5:4 A4:2 B4:1 C5:1 D5:3 G4:1 G4:2 A4:2 B4:4 E5:3 E5:1 E5:2 D5:2 C5:2 B4:2 C5:4 A4:2 B4:1 C5:1 D5:3 G4:1 G4:2 A4:2 G4:4'),ch:'G G G G G G D D G G G G C Am D G C Am D G'.split(' ')},
+ noel:{bpm:200,bar:6,n:P('R:4 F#4:1 E4:1 D4:3 E4:1 F#4:1 G4:1 A4:4 B4:1 C#5:1 D5:2 C#5:2 B4:2 A4:4 B4:1 C#5:1 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 A4:2 G4:2 F#4:4 F#4:1 E4:1 D4:3 E4:1 F#4:1 G4:1 A4:4 B4:1 C#5:1 D5:2 C#5:2 B4:2 A4:4 B4:1 C#5:1 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 A4:2 G4:2 F#4:4 F#4:1 E4:1 D4:3 E4:1 F#4:1 G4:1 A4:4 D5:1 C#5:1 B4:4 B4:2 A4:6 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 A4:2 G4:2 F#4:6'),ch:'D D D G D G A D D D D G D G A D D D D G D G A D D'.split(' ')},
+ kings:{bpm:300,bar:6,n:P('B4:4 A4:2 G4:4 E4:2 F#4:2 G4:2 F#4:2 E4:6 B4:4 A4:2 G4:4 E4:2 F#4:2 G4:2 F#4:2 E4:6 G4:4 G4:2 A4:4 A4:2 B4:4 B4:2 D5:2 C5:2 B4:2 A4:2 B4:2 A4:2 G4:4 F#4:2 E4:6 F#4:6 G4:4 G4:2 G4:4 D4:2 G4:4 E4:2 G4:6 G4:4 G4:2 G4:4 D4:2 G4:4 E4:2 G4:6 G4:4 G4:2 A4:4 B4:2 C5:4 B4:2 A4:4 B4:2 G4:4 G4:2 G4:4 D4:2 G4:4 E4:2 G4:6'),ch:'Em Em B Em Em Em B Em G D G G Am B Em D G G C G G G C G G D C D G G C G'.split(' ')},
+ joy:{bpm:220,bar:8,n:P('D5:4 C#5:3 B4:1 A4:6 G4:2 F#4:4 E4:4 D4:6 A4:2 B4:6 B4:2 C#5:6 C#5:2 D5:6 D5:2 D5:2 C#5:2 B4:2 A4:2 A4:3 G4:1 F#4:2 D5:2 D5:2 C#5:2 B4:2 A4:2 A4:3 G4:1 F#4:2 F#4:2 F#4:2 F#4:2 F#4:2 F#4:1 G4:1 A4:6 G4:1 F#4:1 E4:2 E4:2 E4:2 E4:1 F#4:1 G4:6 F#4:1 E4:1 D4:2 D5:4 B4:2 A4:3 G4:1 F#4:2 G4:2 F#4:4 E4:4 D4:8'),ch:'D D A D G A D D D D D D D A A D D A D'.split(' ')},
+ king:{bpm:200,bar:8,n:P('G4:2 G4:2 G4:2 A4:2 G4:2 G4:2 D4:4 E4:2 D4:2 E4:2 F#4:2 G4:4 G4:4 G4:2 G4:2 G4:2 A4:2 G4:2 G4:2 D4:4 E4:2 D4:2 E4:2 F#4:2 G4:4 G4:4 D5:2 C5:2 B4:2 A4:2 B4:2 A4:2 G4:4 E4:2 D4:2 E4:2 F#4:2 G4:4 G4:4 D4:2 D4:2 E4:2 F#4:2 G4:2 G4:2 A4:4 D5:2 C5:2 B4:2 A4:2 G4:4 C5:4 G4:8'),ch:'G G C G G G C G G G C G D G G C G'.split(' ')},
+ silent:{bpm:185,bar:6,n:P('G4:3 A4:1 G4:2 E4:6 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 B4:6 C5:4 C5:2 G4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 F5:3 D5:1 B4:2 C5:6 E5:6 C5:2 G4:2 E4:2 G4:3 F4:1 D4:2 C4:6 R:6'),ch:'C C C C G G C C F F C C F F C C G G C C C G C C'.split(' ')},
+ adeste:{bpm:200,bar:8,n:P('R:6 G4:2 G4:4 D4:2 G4:2 A4:4 D4:4 B4:2 A4:2 B4:2 C5:2 B4:4 A4:2 G4:2 G4:4 F#4:2 E4:2 F#4:2 G4:2 A4:2 B4:2 F#4:4 E4:3 D4:1 D4:8 D5:4 C5:2 B4:2 C5:4 B4:4 A4:2 B4:2 G4:2 A4:2 F#4:3 E4:1 D4:2 G4:2 G4:2 F#4:2 G4:2 A4:2 G4:4 D4:2 B4:2 B4:2 A4:2 B4:2 C5:2 B4:4 A4:2 B4:2 C5:2 B4:2 A4:2 G4:2 F#4:4 G4:2 C5:2 B4:4 A4:3 G4:1 G4:8'),ch:'G G D G G Em D A D G C G D G G G G D D D G'.split(' ')},
+ snowman:{bpm:200,bar:8,n:P('A4:1 A4:1 C5:2 A4:1 A4:1 D#5:2 E5:2 D#5:1 D5:1 C5:2 B4:2 A4:1 A4:1 C5:2 A4:1 A4:1 F5:2 E5:4 G#4:4 D5:1 D5:1 F5:2 D5:1 D5:1 G#5:2 A5:2 G#5:1 G5:1 F5:2 E5:2 D#5:2 E5:2 B4:2 C5:2 A4:4 R:4'),ch:'Am Am F E Dm Dm E Am'.split(' ')},
+ soot:{bpm:215,bar:8,n:P('D4:3 F4:1 A4:2 G#4:2 A4:4 D5:4 C#5:2 D5:1 C#5:1 A4:2 F4:2 E4:6 C#4:2 D4:3 F4:1 A4:2 D5:2 F5:4 E5:2 D5:2 C#5:1 D5:1 E5:1 F5:1 E5:2 C#5:2 D5:6 R:2 Bb4:2 D5:2 F5:2 D5:2 A4:2 D5:2 F5:2 D5:2 G#4:2 B4:2 D5:2 F5:2 E5:4 C#5:4 D5:1 A4:1 F4:1 A4:1 D5:1 A4:1 F4:1 A4:1 Bb4:1 G4:1 E4:1 G4:1 Bb4:1 G4:1 E4:1 G4:1 A4:2 C#5:2 E5:2 G5:2 F5:2 E5:2 D5:4'),ch:'Dm Dm A A Dm Bb A Dm Bb Dm E A Dm Gm A Dm'.split(' ')},
+ bonus:{bpm:215,bar:8,n:P('E5:1 G5:1 E5:1 C5:1 D5:1 E5:1 G4:2 A4:1 C5:1 A4:1 F4:1 G4:4 E5:1 G5:1 E5:1 C5:1 D5:1 E5:1 C5:2 D5:1 B4:1 G4:1 B4:1 C5:4 F5:1 A5:1 F5:1 D5:1 E5:1 G5:1 E5:1 C5:1 D5:1 F5:1 D5:1 B4:1 C5:2 E5:2 G5:1 E5:1 C5:1 E5:1 F5:1 D5:1 B4:1 D5:1 C5:2 G4:2 C5:4'),ch:'C F C G F G G C'.split(' ')},
  jingle:{bpm:196,bar:8,n:P(jbA+'B4:2 A4:2 A4:2 B4:2 A4:4 D5:4 '+jbA+'D5:2 D5:2 C5:2 A4:2 G4:8 D4:2 B4:2 A4:2 G4:2 D4:6 D4:1 D4:1 D4:2 B4:2 A4:2 G4:2 E4:8 E4:2 C5:2 B4:2 A4:2 F#4:8 D5:2 D5:2 C5:2 A4:2 B4:8 D4:2 B4:2 A4:2 G4:2 D4:8 D4:2 B4:2 A4:2 G4:2 E4:6 E4:2 E4:2 C5:2 B4:2 A4:2 D5:2 D5:2 D5:2 D5:2 E5:2 D5:2 C5:2 A4:2 G4:4 D5:4'),
   ch:'G G G G C G A D G G G G C G D G G G G C C D D G G G G C C D D G'.split(' ')},
  deck:{bpm:184,bar:8,n:P(dhA+dhA+'G4:3 A4:1 Bb4:2 G4:2 A4:3 Bb4:1 C5:2 G4:2 A4:1 B4:1 C5:2 D5:1 E5:1 F5:2 E5:2 D5:2 C5:4 C5:3 Bb4:1 A4:2 G4:2 F4:2 G4:2 A4:2 F4:2 D5:1 D5:1 D5:1 D5:1 C5:3 Bb4:1 A4:2 G4:2 F4:4'),ch:'F F C F F F C F C F F C F F Bb F'.split(' ')},
@@ -116,13 +132,11 @@ function tone(f,t,d,v,type='sine',to=mus,f2){const o=ac.createOscillator(),a=ac.
 let nb;function noise(){if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}return nb}
 function hiss(t,d,v,f=7000,to=mus){noise();
   const s=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain();s.buffer=nb;b.type=f>3000?'highpass':'lowpass';b.frequency.value=f;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(a).connect(to);s.start(t);s.stop(t+d)}
-// each level plays its carol in its own key and speed: tune = [semitones, tempo]
-let key=1,fast=1;
-function play(k,[st,sp]=[0,1]){song=SONGS[k]||null;key=2**(st/12);fast=sp;pos=0;if(ac)next=ac.currentTime+.08}
+function play(k){song=SONGS[k]||null;pos=0;if(ac)next=ac.currentTime+.08}
 function music(){if(!ac||!song||ac.state!='running')return;if(next<ac.currentTime-.3)next=ac.currentTime+.05;
-  while(next<ac.currentTime+.16){const s=song,e=30/s.bpm/fast*(P1.bell>0||(mode=='play'&&(clock<1800||(L.bt>0&&L.bt<300)))?.8:1),n=s.at[pos],b=pos%s.bar;
-    if(n){const d=Math.min(1.1,n[1]*e*1.5);const F=n[0]*key;tone(F*2,next,d*.8,.05,'square');tone(F*4,next,d*.4,.035);tone(F,next,n[1]*e*.95,.055,'triangle');if(n[1]>=4)tone(F*3,next+e*2,.4,.03)}
-    const c=s.ch[pos/s.bar|0]||'G',m=c.endsWith('m'),r=hz(c.replace('m','')+'3')*key,tri=[r,r*2**((m?3:4)/12),r*2**(7/12)];
+  while(next<ac.currentTime+.16){const s=song,e=30/s.bpm*(P1.bell>0||(mode=='play'&&(clock<1800||(L.bt>0&&L.bt<300)))?.8:1),n=s.at[pos],b=pos%s.bar;
+    if(n){const d=Math.min(1.1,n[1]*e*1.5);const F=n[0];tone(F*2,next,d*.8,.05,'square');tone(F*4,next,d*.4,.035);tone(F,next,n[1]*e*.95,.055,'triangle');if(n[1]>=4)tone(F*3,next+e*2,.4,.03)}
+    const c=s.ch[pos/s.bar|0]||'G',m=c.endsWith('m'),r=hz(c.replace('m','')+'3'),tri=[r,r*2**((m?3:4)/12),r*2**(7/12)];
     if(b%4==0||(s.bar==6&&b==0))tone(b==4?tri[2]/2:r/2,next,e*2.6,.22,'triangle');
     if(b%2==0&&b)for(const f of tri)tone(f*2,next,e*1.3,.022,'square');
     if(b%2==0)hiss(next,.07,.07,8500);else hiss(next,.03,.025,9500);
@@ -218,7 +232,7 @@ function mk(w){const L={w,g:[0,1].map(()=>Array.from({length:H},()=>Array(w).fil
   L.sled=(l,x,y,dx,dy,w=3,ph=0)=>L.e('sled',l,x,y,{x0:x*T,y0:y*T,dx:dx*T,dy:dy*T,w:w*T,h:14,a:ph});
   return L}
 const LV=[
-{name:'Lantern Woods',song:'jingle',tune:[0,1],make(){const L=mk(170);L.th=0;
+{name:'Lantern Woods',song:'jingle',make(){const L=mk(170);L.th=0;
   for(const[a,b]of[[0,28],[32,58],[62,95],[99,108],[116,130],[134,170]])L.gr(0,a,b);
   
   L.box(0,10,8,'coal');L.row(0,12,8,'B B');L.box(0,13,8,'cocoa');L.co(0,15,11,3);L.grump(0,17);
@@ -234,7 +248,7 @@ const LV=[
   L.br=[104,108];L.lamp(0,117);L.f(0,120,10,2,2,'S');L.f(0,122,8,2,4,'S');L.row(0,125,6,'===');L.gift(0,129,3);L.row(0,128,6,'==');L.grump(0,126);L.co(0,130,9,4,1);
   L.hog(0,140);L.grump(0,146);L.grump(0,149);L.row(0,142,8,'BBBBB');L.box(0,144,4,'gift');L.bg=L.gifts++;L.box(0,138,8,'coals');L.box(0,151,8,'bell');L.co(0,153,11,6);
   L.e('tree',0,161,6,{w:64,h:192});return L}},
-{name:'Skater Pond',song:'deck',tune:[2,1],make(){const L=mk(170);L.th=0;L.f(0,0,14,170,4,'~');
+{name:'Skater Pond',song:'deck',make(){const L=mk(170);L.th=0;L.f(0,0,14,170,4,'~');
   for(const[a,b]of[[0,18],[22,40],[45,60],[64,82],[86,108],[112,128],[133,170]])L.gr(0,a,b,12,'I');
   L.box(0,8,8,'skate');L.row(0,10,8,'BB');L.grump(0,13);L.grump(0,15);L.fish(19.6);L.co(0,18,9,4,1);
   L.f(0,26,9,8,1,'S');L.row(0,26,10,'B');L.row(0,26,11,'B');L.row(0,33,10,'B');L.row(0,33,11,'B');L.gift(0,30,11);L.co(0,27,7,6);
@@ -243,7 +257,7 @@ const LV=[
   L.lamp(0,87);L.hill(91,104,92);L.grump(1,96,6);L.gift(1,98,3);L.co(1,95,6,4);L.grump(0,97);L.grump(0,101);L.fish(109.6);
   L.box(0,114,8,'magnet');for(let j=0;j<3;j++)L.co(0,117,6+j*2,9);L.fish(130,40);L.co(0,128,9,5,1.4);
   L.lamp(0,134);L.row(0,137,8,'BBB');L.box(0,138,4,'gift');L.bg=L.gifts++;L.nut(0,143);L.flue(0,146,10,1,151.5,5);L.room(150,167,154,10,'I');L.hog(0,150);L.e('tree',0,160,6,{w:64,h:192});return L}},
-{name:'Frostbite Hollow',song:'rest',tune:[0,1],make(){const L=mk(182);L.th=1;L.f(0,0,0,182,4,'#');L.f(1,0,0,182,4,'#');
+{name:'Frostbite Hollow',song:'rest',make(){const L=mk(182);L.th=1;L.f(0,0,0,182,4,'#');L.f(1,0,0,182,4,'#');
   for(const[a,b]of[[0,20],[24,44],[48,60],[68,100],[112,134],[150,182]])L.gr(0,a,b,12,'I');
   L.box(0,8,8,'cocoa');L.grump(0,13);L.row(0,14,8,'BBBB');L.gift(0,16,5);L.co(0,20,9,4,1);
   for(const x of[27,30,33,87,97,122,156,160])L.e('ice',0,x,4,{w:16,h:30,x:x*T+8});L.bat(0,37,8);L.flue(0,39,10,1,20.5,5);L.room(19,35,42,10,'I');L.co(0,44,9,4,1.2);L.bat(0,51,7);
@@ -255,7 +269,7 @@ const LV=[
   L.hog(0,126);L.box(0,124,8,'coals');L.f(0,130,10,2,2,'S');
   L.f(0,134,17,16,1,'^');L.row(0,135,11,'ccccc');L.row(0,141,11,'SSS');L.row(0,145,11,'cccc');L.co(0,136,9,3);L.co(0,145,9,3);L.bat(0,143,7);
   L.lamp(0,152);L.grump(0,158);L.nut(0,164);L.box(0,155,8,'bell');L.co(0,166,11,5);L.e('tree',0,174,6,{w:64,h:192});return L}},
-{name:'Crystal Climb',song:'wish',tune:[-3,.96],make(){const L=mk(172);L.th=1;L.f(0,0,0,172,2,'#');L.f(1,0,0,172,2,'#');
+{name:'Crystal Climb',song:'wish',make(){const L=mk(172);L.th=1;L.f(0,0,0,172,2,'#');L.f(1,0,0,172,2,'#');
   for(const[a,b]of[[0,14],[44,58],[84,101],[128,172]])L.gr(0,a,b);
   L.box(0,5,8,'cane');L.shaft(8);L.grump(0,12);
   L.row(0,15,11,'xxxx');L.row(0,20,10,'yyyy');L.row(0,25,9,'xxxx');L.row(0,30,8,'yyyy');L.gift(0,31,5);L.row(0,35,8,'====');L.row(0,40,10,'xxx');L.co(0,15,9,4);L.co(0,20,8,4);L.co(0,25,7,4);L.co(0,35,6,4);
@@ -263,7 +277,7 @@ const LV=[
   L.lamp(0,85);L.row(0,91,9,'===');L.key(92,6);L.f(0,88,13,6,3,' ');L.row(0,89,12,'BB');L.row(0,90,15,'T');L.gift(0,92,14);L.co(0,88,15,2);L.jack(0,96);L.gateK(99,2,11);
   L.row(0,101,11,'cccc');L.pend(108,2,6.5);L.row(0,106,10,'====');L.row(0,111,9,'cccc');L.row(0,116,10,'====');L.pend(118,2,6.5,2);L.row(0,121,11,'ccccc');L.co(0,101,9,4);L.co(0,111,7,4);L.co(0,121,9,5);
   L.lamp(0,129);L.nut(0,136);L.box(0,133,8,'mitt');L.hog(0,140);L.row(0,143,8,'BBB');L.box(0,144,4,'gift');L.bg=L.gifts++;L.yeti(0,150);L.co(0,153,11,5);L.e('tree',0,162,6,{w:64,h:192});return L}},
-{name:'Pinetop Climb',song:'jingle',tune:[3,1.04],make(){const L=mk(162);L.th=3;
+{name:'Pinetop Climb',song:'pine',make(){const L=mk(162);L.th=3;
   for(const[a,b,t]of[[0,16,12],[50,64,9],[66,80,12],[94,108,11],[126,162,12]])L.gr(0,a,b,t);
   L.box(0,6,8,'cocoa');L.row(0,8,8,'BB');L.grump(0,10);L.grump(0,12);L.row(0,18,11,'====');L.row(0,23,9,'=====');L.row(0,29,7,'====');L.gift(0,30,4);L.co(0,18,9,3);L.co(0,23,7,4);L.co(0,29,5,4);
   L.bat(0,35,5);L.row(0,34,8,'====');L.row(0,39,8,'===');L.row(0,43,6,'=====');L.co(0,43,4,5);L.gift(0,45,2);
@@ -274,7 +288,7 @@ const LV=[
   L.hog(0,104,10);L.row(0,110,9,'===');L.row(0,114,7,'===');L.row(0,118,5,'===');L.row(0,122,8,'===');L.co(0,110,7,3);L.co(0,114,5,3);L.gift(0,119,2);L.co(0,122,6,3);
   L.lamp(0,128);L.row(0,132,8,'BBB');L.box(0,135,8,'coals');L.hog(0,134);L.grump(0,138);L.grump(0,140);L.f(0,143,11,1,1,'S');L.f(0,144,10,1,2,'S');L.f(0,145,9,1,3,'S');L.f(0,146,8,1,4,'S');L.co(0,147,7,4,1);
   L.e('tree',0,154,6,{w:64,h:192});return L}},
-{name:'Blizzard Pass',song:'deck',tune:[-2,1.05],make(){const L=mk(205);L.th=5;
+{name:'Blizzard Pass',song:'bells',make(){const L=mk(205);L.th=5;
   for(const[a,b]of[[0,20],[25,46],[51,64],[84,205]])L.gr(0,a,b);
   L.box(0,6,8,'kite');L.grump(0,11);L.owl(0,15,5);L.co(0,20,9,5,1.2);L.wind(26,45,-1.1);L.row(0,27,8,'===');L.gift(0,28,4);L.hog(0,34);L.owl(0,38,4);L.grump(0,42);L.co(0,46,9,5,1.2);
   L.lamp(0,52);L.jack(0,59);L.wind(65,68,0,1,4);L.row(0,69,9,'===');L.gift(0,70,3);L.wind(73,76,0,1,4);L.row(0,77,8,'===');L.wind(80,83,0,1,4);L.co(0,65,5,3);L.co(0,73,5,3);L.co(0,80,5,3);
@@ -282,7 +296,7 @@ const LV=[
   L.wind(106,132,1.2);L.yeti(0,113);L.row(0,109,8,'===');L.row(0,122,7,'====');L.gift(0,124,3);L.owl(0,120,4);L.owl(0,128,5);L.grump(0,126);L.co(0,115,11,4);
   L.lamp(0,142);L.box(0,146,8,'cocoa');L.box(0,149,8,'mitt');L.f(0,182,0,2,12,'S');L.gate=[182,2];L.arena=[156,160];L.box(0,163,8,'cocoa');L.box(0,178,8,'skate');L.row(0,169,9,'===');
   L.e('boss',0,175,9,{w:88,h:84,y:12*T-84,hp:5,st:'nap',tm:0,kind:'snow'});L.gift(0,188,11);L.co(0,185,11,3);L.co(0,190,11,3);L.e('tree',0,195,6,{w:64,h:192});return L}},
-{name:'Toyworks',song:'wish',tune:[2,1.02],make(){const L=mk(172);L.th=4;L.f(0,0,0,172,2,'#');L.f(1,0,0,172,2,'#');
+{name:'Toyworks',song:'jolly',make(){const L=mk(172);L.th=4;L.f(0,0,0,172,2,'#');L.f(1,0,0,172,2,'#');
   for(const[a,b]of[[0,16],[36,60],[68,78],[86,96],[114,172]])L.gr(0,a,b);
   L.box(0,6,8,'cocoa');L.nut(0,12);L.f(0,16,12,9,1,'>');L.co(0,17,11,6);L.f(0,28,12,8,1,'<');L.co(0,25,9,3,1);L.grump(0,34);
   L.press(40,4,6.7);L.press(45,4,6.7,50);L.press(50,4,6.7,100);L.co(0,40,11,2);L.co(0,45,11,2);L.co(0,50,11,2);L.row(0,42,8,'==');L.gift(0,47,6);L.row(0,47,8,'==');
@@ -292,7 +306,7 @@ const LV=[
   L.f(0,96,12,4,1,'>');L.f(0,103,11,4,1,'<');L.f(0,109,10,4,1,'>');L.co(0,103,9,4);L.co(0,109,8,4);L.gift(0,111,5);L.bat(0,106,7);
   L.lamp(0,116);L.box(0,119,8,'bell');L.hog(0,124);L.grump(0,127);L.grump(0,129);L.nut(0,132);L.press(136,4,6.7);L.press(140,4,6.7,60);L.row(0,145,8,'BBBB');L.box(0,146,4,'gift');L.bg=L.gifts++;L.hog(0,148);L.co(0,151,11,5);
   L.e('tree',0,162,6,{w:64,h:192});return L}},
-{name:'Music Box Factory',song:'deck',tune:[-4,1],make(){const L=mk(186);L.th=4;L.f(0,0,0,186,2,'#');L.f(1,0,0,186,2,'#');
+{name:'Music Box Factory',song:'plum',make(){const L=mk(186);L.th=4;L.f(0,0,0,186,2,'#');L.f(1,0,0,186,2,'#');
   for(const[a,b]of[[0,16],[34,52],[70,92],[112,130],[146,186]])L.gr(0,a,b);
   L.box(0,6,8,'cocoa');L.jack(0,12);L.row(0,17,11,'xxxx');L.row(0,22,11,'yyyyy');L.row(0,28,11,'xxxxx');L.gift(0,24,7);L.co(0,17,9,4);L.co(0,28,9,5);
   L.lamp(0,35);L.pend(38,2,7.6);L.box(0,41,8,'cane');L.shaft(43);L.grump(0,45);L.jack(0,50);
@@ -302,21 +316,21 @@ const LV=[
   L.lamp(0,113);L.box(0,115,8,'magnet');L.press(118,4,6.7);L.press(122,4,6.7,60);L.co(0,117,8,9);L.co(0,117,11,9);L.hog(0,127);
   L.f(0,131,12,4,1,'>');L.row(0,136,10,'====');L.pend(138,2,6);L.f(0,141,11,4,1,'<');L.co(0,131,10,4);L.co(0,141,9,4);
   L.lamp(0,147);L.flue(0,150,10,1,155.5,5);L.room(154,171,158,10);L.nut(0,160);L.row(0,165,8,'BBB');L.box(0,166,4,'gift');L.bg=L.gifts++;L.yeti(0,169);L.e('tree',0,176,6,{w:64,h:192});return L}},
-{name:'Sleigh Chase',song:'jingle',tune:[2,1.1],make(){const L=mk(212);L.th=2;L.auto=1.8;
+{name:'Sleigh Chase',song:'hark',make(){const L=mk(212);L.th=2;L.auto=1.8;
   for(const[a,b,t]of[[0,20,12],[24,36,11],[40,50,9],[54,70,12],[74,84,10],[88,94,8],[98,112,11],[117,130,12],[134,142,10],[146,152,8],[156,170,11],[174,212,12]])L.gr(0,a,b,t);
   L.box(0,9,8,'skate');L.grump(0,14);L.co(0,20,9,4,1);L.f(0,30,10,2,1,'S');L.grump(0,28,10);L.row(0,33,8,'==');L.gift(0,34,5);L.co(0,36,8,4,1);L.owl(0,45,4);L.gift(0,47,5);L.co(0,42,8,5);L.co(0,50,8,4,.8);
   L.lamp(0,55);L.f(0,62,10,2,2,'S');L.box(0,58,8,'dust');L.hog(0,67);L.co(0,70,9,4,1);L.nut(0,79,9);L.gift(0,81,6);L.co(0,84,7,4,1);L.grump(0,91,7);L.co(0,94,7,4,.6);
   L.lamp(0,99,10);L.box(0,102,7,'bell');L.f(0,106,9,2,2,'S');L.grump(0,109,10);L.grump(0,111,10);L.row(0,108,6,'==');L.gift(0,109,3);L.co(0,112,8,5,1);L.jack(0,122);L.f(0,125,11,2,1,'S');L.box(0,119,8,'magnet');L.co(0,122,8,7);L.co(0,130,8,4,1);
   L.grump(0,138,9);L.co(0,142,7,4,1);L.owl(0,150,3);L.gift(0,149,4);L.co(0,152,7,4,.8);L.lamp(0,157,10);L.hog(0,163,10);L.f(0,166,10,2,1,'S');L.co(0,170,8,4,1);
   L.nut(0,182);L.grump(0,186);L.co(0,188,11,8);L.e('tree',0,201,6,{w:64,h:192});return L}},
-{name:'Aurora Bridge',song:'wish',tune:[4,1],make(){const L=mk(186);L.th=6;
+{name:'Aurora Bridge',song:'noel',make(){const L=mk(186);L.th=6;
   for(const[a,b,t]of[[0,14,12],[52,64,11],[100,112,12],[140,186,12]])L.gr(0,a,b,t);
   L.box(0,6,8,'kite');L.grump(0,11);L.wind(15,19,0,1,4);L.row(0,21,8,'====');L.co(0,16,5,3);L.wind(26,30,0,1,3);L.gift(0,28,2);L.row(0,32,7,'====');L.row(0,37,7,'xxxx');L.row(0,42,8,'yyyy');L.gift(0,44,4);L.row(0,47,9,'====');L.co(0,37,5,4);L.co(0,47,7,4);
   L.lamp(0,53,10);L.yeti(0,60,10);L.sled(0,65,11,5,0,3);L.row(0,74,10,'====');L.row(0,79,9,'cccc');L.co(0,79,7,4);L.wind(84,88,0,1,4);L.row(0,89,7,'====');L.gift(0,91,3);L.row(0,95,9,'====');L.owl(0,94,4);L.co(0,95,7,4);
   L.lamp(0,101);L.hill(100,110,102);L.nut(1,105,6);L.gift(1,105,3);L.co(1,104,6,3);L.jack(0,108);
   L.row(0,113,11,'yyyy');L.row(0,118,9,'xxxx');L.row(0,123,7,'yyyy');L.row(0,128,6,'====');L.row(0,133,9,'xxxxx');L.co(0,113,9,4);L.co(0,118,7,4);L.co(0,128,4,4);L.owl(0,131,3);
   L.lamp(0,141);L.box(0,145,8,'dust');L.gift(0,151,2);for(let j=0;j<3;j++)L.co(0,148+j,3+j,7);L.yeti(0,154);L.hog(0,160);L.jack(0,166);L.co(0,162,11,3);L.e('tree',0,175,6,{w:64,h:192});return L}},
-{name:'Soot Works',song:'rest',tune:[-3,1.08],make(){const L=mk(192);L.th=7;L.f(0,0,0,192,2,'#');L.f(1,0,0,192,2,'#');L.f(0,22,17,130,1,'^');
+{name:'Soot Works',song:'kings',make(){const L=mk(192);L.th=7;L.f(0,0,0,192,2,'#');L.f(1,0,0,192,2,'#');L.f(0,22,17,130,1,'^');
   for(const[a,b]of[[0,22],[36,50],[66,90],[110,130],[150,192]])L.gr(0,a,b);
   L.box(0,6,8,'mitt');L.jack(0,13);L.grump(0,18);L.row(0,23,11,'cccc');L.pend(29,2,6.5);L.row(0,28,10,'===');L.gift(0,29,5);L.row(0,32,10,'xxx');L.co(0,23,9,4);
   L.lamp(0,37);L.press(40,4,6.7);L.row(0,43,8,'==');L.gift(0,43,5);L.press(46,4,6.7,70);L.co(0,43,11,2);
@@ -326,7 +340,7 @@ const LV=[
   L.lamp(0,111);L.box(0,114,8,'cane');L.shaft(118);L.yeti(0,124);L.jack(0,128);
   L.row(0,131,11,'xxxx');L.row(0,136,10,'yyyy');L.row(0,141,9,'xxxx');L.row(0,146,10,'===');L.co(0,131,9,4);L.co(0,136,8,4);L.co(0,141,7,4);L.bat(0,144,5);
   L.lamp(0,151);L.nut(0,157);L.box(0,155,8,'bell');L.jack(0,162);L.yeti(0,166);L.press(170,4,6.7);L.press(174,4,6.7,60);L.co(0,170,11,6);L.e('tree',0,182,6,{w:64,h:192});return L}},
-{name:'Rooftop Ruckus',song:'deck',tune:[0,1.06],make(){const L=mk(200);L.th=2;const ch=(l,x,t,h)=>L.f(l,x,t-h,2,h,'S');
+{name:'Rooftop Ruckus',song:'joy',make(){const L=mk(200);L.th=2;const ch=(l,x,t,h)=>L.f(l,x,t-h,2,h,'S');
   for(const[a,b,t]of[[0,15,12],[18,27,10],[30,41,8],[44,64,12],[84,104,12],[108,118,10],[126,142,12],[142,200,12]])L.gr(0,a,b,t);L.hog(0,133);
   L.box(0,7,8,'cocoa');L.grump(0,12);L.co(0,15,9,3,1);L.nut(0,24,9);L.co(0,27,7,3,.8);ch(0,33,8,2);L.gift(0,33,3);L.grump(0,36,7);L.co(0,41,8,3,-1);
   L.lamp(0,46);ch(0,50,12,2);L.nut(0,55);L.box(0,60,8,'dust');
@@ -388,7 +402,7 @@ function hop(p){const h=p.hop,t=++h.t/40;p.x=h.x+(h.x1-h.x)*t;p.y=h.y+(h.y1-h.y)
 // chimneys: going down starts the bonus countdown, coming out (or running out of time) ends it
 const ROOM=15*60;
 function climb(e){const p=P1,t=e.to;p.l=t[0];p.x=t[1];p.y=t[2]-p.h-(t[0]?0:2);p.vy=t[0]?0:-8;p.bo=1;p.vx=0;p.pound=0;p.gr=0;p.inv=Math.max(p.inv,60);p.flue=null;fade=1;mix=p.l;sfx('chimney');cam.x=clamp(p.x-VW/2,0,L.w*T-VW);hit.down=0;
-  if(t[0]){e.used=1;L.bt=ROOM;L.full=0;play('wish')}else{L.bt=0;play(LV[cur].song,LV[cur].tune)}}
+  if(t[0]){e.used=1;L.bt=ROOM;L.full=0;play('bonus')}else{L.bt=0;play(LV[cur].song)}}
 function bonus(){const rm=room(P1);if(!rm||!(L.bt>0))return;L.bt--;const mine=e=>e.l==1&&e.x/T>=rm[0]&&e.x/T<rm[1];
   if(!L.full&&!L.ents.some(e=>e.t=='coal'&&mine(e))){L.full=1;L.bt=Math.min(L.bt,100);lives++;pts(5000,P1.x+11,P1.y-24);pop(P1.x+11,P1.y-8,'1 up');sfx('gift');sfx('oneup')}
   if(!L.full&&L.bt<=300&&L.bt%(L.bt<=120?30:60)==0&&L.bt)sfx('tick');
@@ -400,13 +414,13 @@ function die(){if(P1.dead||done)return;buzz(60);P1.dead=1;P1.vy=-9;sfx('die');so
 function step(){time++;
   if(mode=='menu'){cam.x=(cam.x+2)%9000;return}
   if(mode=='scene'){scene();return}
-  if(mode=='card'){if(--card<=0||hit.jump){for(const k in hit)hit[k]=0;mode='play';fade=.6;play(LV[cur].song,LV[cur].tune)}return}
+  if(mode=='card'){if(--card<=0||hit.jump){for(const k in hit)hit[k]=0;mode='play';fade=.6;play(LV[cur].song)}return}
   if(mode!='play')return;
   const p=P1;if(!done&&!p.dead)bonus();if(!done&&!p.dead&&!game.god&&!room(p)){clock--;if(clock==1800)sfx('hurry');if(clock<=600&&clock>0&&clock%60==0)sfx('tick');if(clock<=0)die()}if(L.beats===undefined)L.beats=L.g[0].some(a=>a.includes('x'));if(L.beats&&!done){const b=BEAT-time%BEAT;if(b==BEAT)sfx('beat');else if(b==36||b==18)sfx('tick')};if(shake>0)shake--;fade=Math.max(0,fade-.05);mix+=(p.l-mix)*.14;
   for(const k in L.bump)if(--L.bump[k]<=0)delete L.bump[k];
   for(const k in L.cr){const c=L.cr[k];c.t++;if(c.t==26){L.g[c.l][c.y][c.x]=' ';puff(c.x*T+16,c.y*T+10,6,'#cfeaff',{l:c.l})}if(c.t>200&&!(over(p,{x:c.x*T,y:c.y*T,w:T,h:T}))){L.g[c.l][c.y][c.x]='c';delete L.cr[k]}}
   parts=parts.filter(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;return--q.t>0});
-  if(p.dead){p.dead++;p.vy+=.45;p.y+=p.vy;if(p.dead>85){if(lives<=0)over_();else{load(cur,1);play(LV[cur].song,LV[cur].tune)}}return}
+  if(p.dead){p.dead++;p.vy+=.45;p.y+=p.vy;if(p.dead>85){if(lives<=0)over_();else{load(cur,1);play(LV[cur].song)}}return}
   if(done){for(const e of L.ents)if(e.t=='flee'){e.a++;if(e.a>40){const q=e.a-40;e.x+=5;e.y=12*T-74-Math.abs(Math.sin(q*.07))*70;if(q==1){sfx('cackle');sfx('leap')}}}done++;p.vx*=.8;p.vy+=.5;const r=move(p);p.gr=r.floor?1:0;if(p.gr&&done<130&&done%26==0)p.vy=-6;if(done%8==0&&done<130)puff(L.tree.x+rnd(80)-8,L.tree.y+rnd(150),6,['#ff5d73','#ffc94d','#8fe3c6']);if(done>60&&clock>0){const n=Math.min(clock,180);clock-=n;score+=n/60*50|0;if(done%3==0)sfx('tally');done=Math.min(done,120)}if(done>=175)win();return}
   /* hero */
   const dir=K.right-K.left,ice=p.gr&&p.on=='I'&&p.suit!='skate',run=K.run||K.fire||p.bell>0,mx=(run?5.4:3.5)*(p.bell>0?1.12:1),skid=dir&&p.vx*dir<-.4;p.skid=skid&&p.gr;
@@ -505,7 +519,7 @@ function step(){time++;
   if(p.y-cam.y<40)cam.y=p.y-40;if(p.y-cam.y>280)cam.y=p.y-280;
   for(const k in hit)hit[k]=0}
 function boss(e){const p=P1;if(e.inv)e.inv--;
-  if(e.st=='nap'){if(p.x>L.arena[1]*T&&p.l==0){e.st='wait';e.tm=50;L.f(0,L.arena[0],0,1,12,'S');play('rest',[-5,1.25]);sfx('roar');shake=14;0}return}
+  if(e.st=='nap'){if(p.x>L.arena[1]*T&&p.l==0){e.st='wait';e.tm=50;L.f(0,L.arena[0],0,1,12,'S');play(e.kind?'snowman':'soot');sfx('roar');shake=14;0}return}
   if(e.kind=='snow'){if(e.tm>0){e.tm--;e.vx=0;e.dir=0}else if(!e.dir){e.dir=p.x+11<e.x+e.w/2?-1:1;e.n=0}
     e.vy+=.5;const v=e.dir?e.dir*(2.6+(5-e.hp)*.55):0;e.vx=v;const q=move(e);e.rot=(e.rot||0)+v/(e.w/2);if(v&&time%8==0)sfx('rumble');if(v&&time%4==0)puff(e.x+e.w/2-v*8,e.y+e.h,1,'#fff');
     if(q.wall){shake=7;sfx('pound');e.dir=-Math.sign(v);if(++e.n>=2){e.dir=0;e.tm=e.hp<=2?34:60;e.vy=-7}}return}
@@ -516,7 +530,7 @@ function boss(e){const p=P1;if(e.inv)e.inv--;
   e.vy+=.48;e.vx=e.st=='hop'?e.jx:0;const r=move(e);if(r.floor&&e.st=='hop'){e.st='wait';e.tm=rage?30:55;shake=8;sfx('quake');puff(e.x+35,e.y+74,16,['#fff','#332a3d'])}}
 function hitBoss(e,n){if(e.inv>0)return;e.hp-=n;e.inv=n<1?14:50;sfx('bosshit');shake=8;puff(e.x+35,e.y+20,14,e.kind?['#fff','#cfe6ff','#a9c4ee']:['#ff8a3d','#ffc94d','#332a3d']);
   if(e.kind&&n==1&&e.hp>0){const b=e.y+e.h;e.w-=9;e.h-=9;e.y=b-e.h;e.dir=0;e.tm=26;L.ents.push({t:'grump',l:0,x:e.x+20,y:e.y-10,w:28,h:26,vx:P1.x>e.x?-1:1,vy:-6,a:0})}
-  if(e.hp<=0){e.dead=1;shots=[];sfx('bossdown');shake=20;puff(e.x+35,e.y+35,50,['#ff8a3d','#332a3d','#ffc94d','#fff']);pts(10000,e.x+35,e.y-10);L.f(0,L.gate[0],0,L.gate[1],12,' ');L.f(0,L.arena[0],0,1,12,' ');play(LV[cur].song,LV[cur].tune);for(let i=0;i<10;i++)L.ents.push({t:'coal',l:0,x:e.x-100+i*24,y:11*T+8,w:16,h:16,a:0})}}
+  if(e.hp<=0){e.dead=1;shots=[];sfx('bossdown');shake=20;puff(e.x+35,e.y+35,50,['#ff8a3d','#332a3d','#ffc94d','#fff']);pts(10000,e.x+35,e.y-10);L.f(0,L.gate[0],0,L.gate[1],12,' ');L.f(0,L.arena[0],0,1,12,' ');play(LV[cur].song);for(let i=0;i<10;i++)L.ents.push({t:'coal',l:0,x:e.x-100+i*24,y:11*T+8,w:16,h:16,a:0})}}
 
 /* ============ art: tiles ============ */
 const TH=[
@@ -686,7 +700,7 @@ function tell(which,then){mode='scene';L=mk(60);L.th=2;L.gr(0,0,60);parts=[];sho
   if(!end)for(const x of[-120,-20,80])L.e('lamp',0,(x0+x)/T,10,{w:32,h:64});
   L.e('tree',0,(x0+150)/T,6,{w:64,h:192,lit:0});for(let i=0;i<4;i++)L.e('gift',0,(x0+(end?60:128)+i*28)/T,11.1,{id:i,w:26,h:26,gone:0});
   L.e('pip',0,(x0+(end?-20:108))/T,11,{w:20,h:26,y:12*T-26});L.e('boss',0,(x0+(end?20:330))/T,0,{w:70,h:74,y:end?12*T-74:-120,hp:5,st:'nap'});
-  cam={x:x0-VW/2+40,y:96};play(end?'wish':'deck')}
+  cam={x:x0-VW/2+40,y:96};play(end?'adeste':'silent')}
 const who=t=>L.ents.find(e=>e.t==t);
 function scene(){const a=tale,t=++a.t,x0=a.x0,p=P1,tr=who('tree'),pip=who('pip'),so=who('boss');fade=Math.max(0,fade-.05);if(shake>0)shake--;
   parts=parts.filter(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;return--q.t>0});for(const e of L.ents)e.a++;
@@ -704,7 +718,7 @@ function scene(){const a=tale,t=++a.t,x0=a.x0,p=P1,tr=who('tree'),pip=who('pip')
   if(t>250&&t<330){const q=(t-250)/80;pip.x=x0+108+(tr.x+22-x0-108)*q;pip.y=12*T-26-Math.sin(q*1.57)*190}
   if(t==252)sfx('flap');if(t==330){tr.lit=1;sfx('tree');puff(tr.x+32,tr.y,30,['#ff5d73','#ffc94d','#8fe3c6','#fff'],{l:0})}
   if(t>460&&t<=520){const q=(t-460)/60;so.y=-120+(12*T-74+120)*q*q;so.x=x0+230}
-  if(t==462)sfx('chimney');if(t==520){shake=18;sfx('quake');sfx('roar');play('rest');puff(so.x+35,12*T,26,['#fff','#332a3d'],{l:0});so.st='wait'}
+  if(t==462)sfx('chimney');if(t==520){shake=18;sfx('quake');sfx('roar');song=null;puff(so.x+35,12*T,26,['#fff','#332a3d'],{l:0});so.st='wait'}
   if(t>660&&t<720)for(const e of L.ents)if(e.t=='gift'){e.x+=(so.x+20-e.x)*.09;e.y+=(so.y+30-e.y)*.09}
   if(t==720){L.ents=L.ents.filter(e=>e.t!='gift');sfx('crate')}
   if(t>720&&t<=760){pip.x+=(so.x+26-pip.x)*.14;pip.y+=(so.y-26-pip.y)*.14}
@@ -717,7 +731,7 @@ function scene(){const a=tale,t=++a.t,x0=a.x0,p=P1,tr=who('tree'),pip=who('pip')
 /* ============ screens ============ */
 const ov=$('ov');
 function show(html,dim){ov.innerHTML=html;ov.hidden=false;ov.classList.toggle('dim',!!dim);ov.classList.toggle('title',mode=='menu');document.body.classList.add('menu');fit();const b=ov.querySelector('button:not(:disabled)');b&&b.focus({preventScroll:true})}
-function menu(){mode='menu';time=0;fade=0;shake=0;parts=[];shots=[];mix=0;got=[];cp=null;L=mk(400);L.th=0;L.gr(0,0,400);cam={x:0,y:96};$('pause').hidden=true;play('jingle');
+function menu(){mode='menu';time=0;fade=0;shake=0;parts=[];shots=[];mix=0;got=[];cp=null;L=mk(400);L.th=0;L.gr(0,0,400);cam={x:0,y:96};$('pause').hidden=true;play('king');
   show(`<h1>Bramble's <br>Midnight Run</h1><div class="row"><button data-a="begin">Start</button>${save.seen?'<button data-a="story">Story</button>':''}</div>`+(save.open>1?'<div class="row">'+LV.map((v,i)=>`<button class="lv" data-go="${i}" aria-label="Level ${i+1}, ${v.name}" ${i<save.open?'':'disabled'}>${i+1}</button>`).join('')+'</div>':'')+(save.best?`<p>Best ${String(save.best).padStart(6,'0')}</p>`:'')+'<p class="keys kb">Arrows move &nbsp; Space jumps &nbsp; X runs and throws</p>')}
 function intro(){audio();save.seen=1;store();go();tell('intro',()=>start(0))}
 function start(i,on){audio();if(!on){score=0;coal=0;lives=5;P1.pw=0}load(i);go();mode='card';card=130;song=null;sfx('card')}
@@ -727,7 +741,7 @@ function resume(){sfx('resume');if(ac)mus.gain.value=.5;go()}
 function keepBest(){save.best=Math.max(save.best||0,score);store()}
 function win(){save.gifts[cur]=[...new Set([...(save.gifts[cur]||[]),...got])];save.open=Math.max(save.open,Math.min(LV.length,cur+2));keepBest();
   if(cur<LV.length-1)return start(cur+1,1);go();tell('end',ending)}
-function ending(){mode='win';play('wish');const all=save.gifts.reduce((a,b)=>a+b.length,0);
+function ending(){mode='win';const all=save.gifts.reduce((a,b)=>a+b.length,0);
   show(`<h2>Merry Christmas!</h2><p>Score ${String(score).padStart(6,'0')}<br>Presents ${all} of 60</p><button data-a="menu">Play again</button>`,1)}
 function over_(){mode='over';sfx('over');song=null;keepBest();show(`<h2>Game over</h2><p>Score ${String(score).padStart(6,'0')}</p><div class="row"><button data-go="${cur}">Continue</button><button data-a="menu">Quit</button></div>`,1)}
 ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();sfx('click');if(ac)mus.gain.value=.5;if(b.dataset.go)start(+b.dataset.go);else({resume,menu,begin:()=>{if(save.seen)start(0);else intro()},story:()=>intro(),})[b.dataset.a]()});
