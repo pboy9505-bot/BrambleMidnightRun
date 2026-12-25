@@ -39,13 +39,18 @@ RULES = r"""()=>{const G=game,T=32,K=G.K,o={};G.stop=true;G.god=false;const n=(k
  s.p.x=12.2*T;n(30);G.hit.jump=1;K.jump=1;n(30);K.jump=0;o.bigSmashes=s.L.g[0][8][12]==' ';
  s=fresh(0);n(20);e=foe(s,'hog');s.p.y=e.y-60;s.p.x=e.x;n(40,()=>e.ball);o.hogCurls=!!e.ball;n(12);s.p.x=e.x-60;s.p.vy=0;K.right=1;n(60,()=>e.vx>5);K.right=0;o.hogKicks=e.vx>5;
  for(const [lv,x,y] of [[0,80.6,8],[1,39.6,8]]){s=fresh(lv);s.p.x=x*T;s.p.y=y*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const a=s.p.l==1;s.p.x=(lv?32.6:109.6)*T;s.p.y=8.5*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);o['chimney'+lv]=a&&s.p.l==0;n(80,()=>s.p.gr);o['chimneyOut'+lv]=!s.p.dead&&!!s.p.gr}
+ s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const c0=G.s.clock,in0=s.p.l==1&&s.L.bt>700;n(300);const paused=G.s.clock==c0;n(700,()=>s.p.l==0);n(80,()=>s.p.gr);o.roomTimesOut=in0&&paused&&s.p.l==0&&!s.p.dead&&s.p.x>115*T;
+ s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const lv0=G.s.lives;s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>95*T&&e.x<112*T).forEach(e=>e.dead=1);n(3);o.roomPerfect=G.s.lives==lv0+1;n(200,()=>s.p.l==0);o.roomSealed=s.p.l==0&&s.L.ents.some(e=>e.t=='flue'&&e.used);
+ // can a decent player clear a room in time? sweep it with simple left/right runs and jumps
+ s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const got0=()=>s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>95*T&&e.x<112*T);let best=99;
+ n(900,()=>{const p=s.p,cs=got0();best=Math.min(best,cs.length);if(s.L.full||p.l==0||!cs.length)return s.L.full||p.l==0;const c=cs.reduce((a,e)=>{const d=Math.abs(e.x-p.x)+Math.max(0,p.y-e.y)*.6;return d<a[0]?[d,e]:a},[1e9])[1],dx=c.x+8-p.x-11;K.right=dx>5?1:0;K.left=dx<-5?1:0;K.run=Math.abs(dx)>70?1:0;const up=cs.some(e=>e.y+16<p.y&&Math.abs(e.x+8-p.x-11-p.vx*12)<40);if(p.gr&&up){G.hit.jump=1;K.jump=1}else if(!up)K.jump=0;return false});K.right=K.left=K.run=K.jump=0;console.log('coal left',best);o.roomClearable=!!s.L.full;o.roomSpare=(s.L.bt/60).toFixed(1);
  for(const lv of [0,2,3,4]){s=fresh(lv);const L=s.L,[a,z]=L.hills[0];let d;for(let y=0;y<14;y++)L.g[0][y].forEach((c,x)=>{if(c=='H')d=[x,y]});L.ents.length=0;s.p.x=d[0]*T+5;s.p.y=(d[1]-2)*T;const up=n(120,()=>s.p.l==1&&s.p.gr);K.right=1;const off=n(600,()=>s.p.l==0&&s.p.gr);K.right=0;o['hill'+(lv+1)]=up&&off&&!s.p.dead}
  s=fresh(3);const pr=near(s,'press');s.p.x=pr.x+16;s.p.y=11*T;s.L.ents.splice(0,1e9,pr);n(200,()=>s.p.dead);o.pressHurts=!!s.p.dead;
  s=fresh(0);s.p.x=159*T;s.p.y=300;K.right=1;const sc=G.s.score;n(500,()=>G.s.L.th==1);K.right=0;o.nextLevel=G.s.L.th==1&&G.s.score>sc+5000;
  G.god=true;return o}"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1100,'height':620})
-    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    errs = []; pg.on('console', lambda m: print(m.text)); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto((root/'index.html').as_uri(), wait_until='load'); pg.wait_for_timeout(1500)
     pg.screenshot(path=shots/'title.png')
     ok = True
@@ -53,9 +58,10 @@ with sync_playwright() as p:
         r = pg.evaluate(BOT.replace('PH', str(lv*37)), lv); print(json.dumps(r)); ok &= r['done']
     songs = pg.evaluate("Object.entries(game.songs).map(([k,s])=>[k,s.len,s.bar,s.len/s.bar,s.ch.length])"); print(songs)
     ok &= all(s[3] == s[4] for s in songs)
-    for n, v in {'woods':[0,12,11,0],'woods2':[0,41,11,0],'bonus':[0,99,11,1],'cave':[1,36,11,0],'cave2':[1,72,11,0],'hill':[0,58,6,1],'hill3':[2,99,10,0],'hill5':[4,95,6,1],'pine':[2,28,6,0],'pine2':[2,53,8,0],'toys':[3,38,11,0],'toys2':[3,104,10,0],'roofs':[4,31,7,0],'boss':[4,157,11,0]}.items():
+    for n, v in {'woods':[0,12,11,0],'woods2':[0,41,11,0],'cave':[1,36,11,0],'cave2':[1,72,11,0],'hill':[0,58,6,1],'hill3':[2,99,10,0],'hill5':[4,95,6,1],'pine':[2,28,6,0],'pine2':[2,53,8,0],'toys':[3,38,11,0],'toys2':[3,104,10,0],'roofs':[4,31,7,0],'boss':[4,157,11,0]}.items():
         pg.evaluate(VIEW, v); pg.screenshot(path=shots/f'{n}.png')
-    rules = pg.evaluate(RULES); print(rules); ok &= all(rules.values())
+    rules = pg.evaluate(RULES); print(rules); ok &= all(v for v in rules.values())
+    pg.evaluate("()=>{const G=game;G.god=true;G.start(0);for(let i=0;i<140;i++)G.step();const p=G.s.p;p.x=80.6*32;p.y=8*32;for(let i=0;i<40&&!p.flue;i++)G.step();G.hit.down=1;for(let i=0;i<150;i++)G.step();G.draw()}"); pg.screenshot(path=shots/'bonus.png')
     m = b.new_page(viewport={'width':390,'height':800}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
     m.goto((root/'index.html').as_uri()); m.wait_for_timeout(1000); m.screenshot(path=shots/'phone_menu.png')
     m.evaluate(VIEW, [0,12,11,0]); m.screenshot(path=shots/'phone_play.png')

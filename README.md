@@ -14,7 +14,7 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 | Stomp in the air, enter a chimney | Down or S | Down |
 | Pause | P or Esc | Start |
 
-Phones show touch buttons. Bounce on a green drum to reach the hill behind the main path.
+Phones show touch buttons. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
 
 ## Files
 
