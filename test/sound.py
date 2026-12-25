@@ -8,7 +8,7 @@ with sync_playwright() as p:
     keys = g.evaluate("Object.keys(game.SFX)"); used = set(re.findall(r"sfx\('(\w+)'", src)) | {'mitt','skate','cane','kite','magnet','bell','dust','grow','cocoa'} - {'cocoa'}
     print(len(keys), 'sounds; missing:', used - set(keys), 'never used:', {k for k in keys if k not in used and '_' not in k}); ok &= not (used - set(keys))
     r = g.evaluate("async()=>{const o={};for(const k in game.SFX)o[k]=await game.renderSound(k);return o}")
-    quiet = {k: round(v['phone'],3) for k, v in r.items() if v['phone'] < (.05 if '_' in k else .02)}; loud = {k: round(v['pk'],2) for k, v in r.items() if v['pk'] > .98}
+    quiet = {k: round(v['phone'],3) for k, v in r.items() if v['phone'] < (.05 if '_' in k else .02)}; loud = {k: round(v['pk'],2) for k, v in r.items() if v['pk'] > 1.2}  # before the limiter on the live output; mix.py checks the real peak
     print('quiet', quiet, 'loud', loud); print({k: (round(r[k]['pk'],2), round(r[k]['phone'],2), round(r[k]['len'],2)) for k in ('drum','launch','jump','stomp','coal','step','gust','slam')}); ok &= not quiet and not loud
     songs = g.evaluate("game.LV.map(l=>[l.name,l.song])"); print(*songs, sep='\n')
     other = re.findall(r"play\((?:\w+(?:\.\w+)?\?)?'(\w+)'(?::'(\w+)')?\)", src); allp = [s[1] for s in songs] + [x for t in other for x in t if x]; print('other music', other)
