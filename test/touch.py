@@ -9,7 +9,7 @@ with sync_playwright() as p:
         c = b.new_context(viewport={'width':w,'height':h}, has_touch=True, is_mobile=True, device_scale_factor=2)
         g = c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e)))
         g.goto((root/'index.html').as_uri()); g.wait_for_timeout(500); g.screenshot(path=shots/f'm_{name}_menu.png')
-        g.tap('[data-go="0"]'); g.wait_for_timeout(300); cdp = c.new_cdp_session(g)
+        g.tap('[data-a="begin"]'); g.wait_for_timeout(700); assert g.evaluate("!!game.tale"); g.touchscreen.tap(w/2, 120); g.wait_for_timeout(300); cdp = c.new_cdp_session(g)
         g.touchscreen.tap(w/2, 120); g.wait_for_timeout(500)
         box = lambda k: g.evaluate("k=>{const r=document.querySelector(`[data-k=${k}]`).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.x,r.right,r.y,r.bottom]}", k)
         t = lambda typ, pts: cdp.send('Input.dispatchTouchEvent', {'type':typ,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(pts)]})

@@ -1,6 +1,10 @@
 # Bramble's Midnight Run
 
-A Christmas platformer that runs in any browser, on desktop or phone. Bramble the reindeer runs through five levels to win back the village presents from Old Soot.
+A Christmas platformer that runs in any browser, on desktop or phone. Bramble the reindeer runs through twelve levels to relight the village trees and rescue his friend Pip from Old Soot.
+
+## Story
+
+Bramble is the lamplighter of Pinefall, a snowy village. His best friend is Pip, the little candle who lights the Christmas tree. Old Soot is always cold, so on Christmas Eve he steals the presents and carries Pip off for warmth, and every tree goes dark. Each level ends at one of those trees: relight all twelve, catch Old Soot, and bring Pip home.
 
 ## Play
 
@@ -10,11 +14,26 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 | --- | --- | --- |
 | Move | Arrows or A D | Stick or D-pad |
 | Jump, or fly with Stardust | Space or Z | A |
-| Run and throw | X or F (hold to run) | X or B |
+| Run, and use your suit | X or F (hold to run) | X or B |
 | Stomp in the air, enter a chimney | Down or S | Down |
 | Pause | P or Esc | Start |
 
 Phones show touch buttons: turn the phone sideways for full screen, and slide your thumb between Run and Jump to press both. Add it to the home screen to play offline. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
+
+## Power-ups
+
+| Item | What it does |
+| --- | --- |
+| Cocoa | Makes Bramble big: takes a hit and smashes gingerbread |
+| Mittens | Throw snowballs |
+| Skates | Dash through enemies and gingerbread, no slipping on ice |
+| Candy cane | Cling to walls and wall jump |
+| Kite scarf | Double jump, then hold jump to glide |
+| Bell | Invincible for a few seconds |
+| Stardust | Fly for a few seconds |
+| Magnet | Pulls coal toward you |
+
+The four suits also make Bramble big. A hit drops you from suit to big, then from big to small.
 
 ## Files
 
@@ -25,4 +44,4 @@ Phones show touch buttons: turn the phone sideways for full screen, and slide yo
 
 ## Music
 
-Traditional carols, arranged in code: Jingle Bells, God Rest Ye Merry Gentlemen, Deck the Halls, O Christmas Tree, We Wish You a Merry Christmas.
+Traditional carols, arranged in code: Jingle Bells, God Rest Ye Merry Gentlemen, Deck the Halls, O Christmas Tree, Good King Wenceslas, Joy to the World, We Wish You a Merry Christmas.
