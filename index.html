@@ -317,7 +317,7 @@ function step(){time++;
     else if(e.t=='lamp'){if(same&&!e.on&&over(p,e)){e.on=1;cp={x:e.x+4,y:e.y+32,l:e.l};sfx('lamp');puff(e.x+16,e.y+10,16,['#ffc94d','#fff']);pop(e.x+16,e.y-4,'OK')}}
     else if(e.t=='tree'){L.tree=e;if(same&&p.x+p.w>e.x+16){done=1;p.pound=0;song=null;sfx('gift')}}
     else if(e.t=='pow'){e.vy=Math.min(e.vy+.35,8);const v=e.vx,q=move(e);if(q.wall)e.vx=-v;if(same&&e.a>12&&over(p,e)){e.dead=1;sfx('power');puff(e.x+12,e.y+12,14,['#ffc94d','#fff','#8fe3c6']);
-        pts(1000,e.x+12,e.y-8);if(e.k=='cocoa'&&!p.pw)grow(1);if(e.k=='mitt')grow(2);if(e.k=='bell')p.bell=480;if(e.k=='dust')p.dust=620}}
+        if(e.k!='cocoa'&&e.k!='mitt')pts(1000,e.x+12,e.y-8);if(e.k=='cocoa'&&!p.pw)grow(1);if(e.k=='mitt')grow(2);if(e.k=='bell')p.bell=480;if(e.k=='dust')p.dust=620}}
     else if(e.t=='press'){const c=(time+e.ph)%190,q=c<90?0:c<104?(c-90)/14:c<130?1:1-(c-130)/60;e.y=e.y0+e.d*q*(c<104?q:1);if(c==104&&Math.abs(e.x-p.x)<260&&same){sfx('pound');shake=4;puff(e.x+28,e.y+40,6,'#ffe59a')}if(same&&over(p,{x:e.x+5,y:0,w:46,h:e.y+38}))hurt()}
     else if(e.t=='ice'){if(!e.fall&&same&&Math.abs(e.x+8-p.x-11)<54&&p.y>e.y)e.fall=1;if(e.fall){e.fall++;if(e.fall>22){e.vy+=.45;e.y+=e.vy;if(sol(at(e.l,Math.floor((e.x+8)/T),Math.floor((e.y+e.h)/T)))||e.y>H*T){e.dead=1;puff(e.x+8,e.y+28,9,['#cfeaff','#fff'],{l:e.l});sfx('smash')}}if(same&&over(p,e)){e.dead=1;hurt()}}}
     else if(e.t=='grump'||e.t=='nut'){e.vy=Math.min(e.vy+.45,10);const v=e.vx,q=move(e);if(q.wall)e.vx=-v;if(q.floor&&!e.hop){const ax=Math.floor((e.vx>0?e.x+e.w+2:e.x-2)/T),ay=Math.floor((e.y+e.h+4)/T),c=at(e.l,ax,ay);if(!sol(c)&&c!='=')e.vx=-e.vx}if(e.inv)e.inv--;if(e.y>H*T)e.dead=1;foes.push(e)}
