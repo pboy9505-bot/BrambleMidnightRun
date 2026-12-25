@@ -12,10 +12,9 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 | Jump, or fly with Stardust | Space or Z | A |
 | Run and throw | X or F (hold to run) | X or B |
 | Stomp in the air, enter a chimney | Down or S | Down |
-| Step through a lantern door | Up or W | Up |
 | Pause | P or Esc | Start |
 
-Phones show touch buttons.
+Phones show touch buttons. Bounce on a green drum to reach the hill behind the main path.
 
 ## Files
 

@@ -7,11 +7,11 @@ BOT = r"""
 (lv)=>{const G=game,T=32,K=G.K,hit=G.hit;G.stop=true;G.god=true;G.falls.length=0;for(let i=0;i<PH;i++)G.step();G.start(lv);for(let i=0;i<140;i++)G.step();
 let last=0,stuck=0,maxx=0,f=0,hold=0;const log=[],press=k=>{hit[k]=1;K[k]=1};
 // predict where a jump or fall ends: dir is the held direction, up starts a jump
-const land=(s,dir,up)=>{const p=s.p;let{x,y,vx,vy}=p,t=s.time,x0=x;const h=p.h;if(up)vy=-11.4-Math.abs(vx)*.16;
+const land=(s,dir,up)=>{const p=s.p,at=(l,x,r)=>{const c=G.at(l,x,r);return l==1&&c==' '&&r>7?G.at(0,x,r):c};let{x,y,vx,vy}=p,t=s.time,x0=x;const h=p.h;if(up)vy=-11.4-Math.abs(vx)*.16;
  for(let i=0;i<110;i++){t++;if(dir)vx+=vx*dir<-.4?dir*.26:Math.abs(vx)<3.5?dir*.17:0;vy=Math.min(vy+(vy<0?((up||p.jh||p.bo)?.42:.95):.56),10.5);
-  const nx=x+vx,ex=vx>0?nx+21.9:nx;let w=false;for(const yy of[y,y+h-1])if(G.sol(G.at(p.l,Math.floor(ex/T),Math.floor(yy/T))))w=true;if(w)vx=0;else x=nx;
-  const pb=y+h;y+=vy;if(vy<0){if(G.sol(G.at(p.l,Math.floor((x+11)/T),Math.floor(y/T)))){y=(Math.floor(y/T)+1)*T;vy=0}continue}
-  const r=Math.floor((y+h)/T);if(r>=17)return null;for(const xx of[x+3,x+19]){const c=G.at(p.l,Math.floor(xx/T),r);if(G.sol(c)||(c=='='&&pb<=r*T+.5))return x}
+  const nx=x+vx,ex=vx>0?nx+21.9:nx;let w=false;for(const yy of[y,y+h-1])if(G.sol(at(p.l,Math.floor(ex/T),Math.floor(yy/T))))w=true;if(w)vx=0;else x=nx;
+  const pb=y+h;y+=vy;if(vy<0){if(G.sol(at(p.l,Math.floor((x+11)/T),Math.floor(y/T)))){y=(Math.floor(y/T)+1)*T;vy=0}continue}
+  const r=Math.floor((y+h)/T);if(r>=17)return null;for(const xx of[x+3,x+19]){const c=at(p.l,Math.floor(xx/T),r);if(G.sol(c)||(c=='='&&pb<=r*T+.5))return x}
   for(const e of s.L.ents)if(e.t=='sled'&&e.l==p.l){const k=.5-.5*Math.cos(t*.017+(e.ph??e.a)),sx=e.x0+e.dx*k,sy=e.y0+e.dy*k;if(x+16>sx&&x+6<sx+e.w&&pb<=sy+9&&y+h>=sy)return x}}
  return null};
 for(;f<60*200;f++){const s=G.s,p=s.p,L=s.L;for(const e of L.ents)if(e.t=='bat')e.dead=1;if(s.done||s.mode!='play')break;
@@ -20,7 +20,6 @@ for(;f<60*200;f++){const s=G.s,p=s.p,L=s.L;for(const e of L.ents)if(e.t=='bat')e
  if(boss){const d=boss.x+35-p.x-11;K.right=d>8?1:0;K.left=d<-8?1:0;if(p.gr&&Math.abs(d)<110){press('jump');hold=26}G.step();continue}
  const sw=[[0,104,108],[3,74,78],[4,114,118]].find(a=>a[0]==lv&&!L.sw&&tx>a[1]-1&&tx<a[2]&&p.l==0);
  if(sw){const d=(sw[1]+.5)*T-p.x-11;K.right=d>4?1:0;K.left=d<-4?1:0;if(Math.abs(d)<8&&p.gr){press('jump');hold=30}G.step();continue}
- if(p.door&&p.gr&&lv==1&&((p.l==0&&tx>55&&tx<58)||(p.l==1&&tx>83.5))){press('up');G.step();K.up=0;continue}
  if(p.gr){const row=Math.floor((p.y+10)/T),wall=G.sol(G.at(p.l,Math.floor((p.x+32)/T),row));
   const off=land({...s,p:{...p,y:p.y-1,x:p.x+Math.max(18,p.vx*5),vy:0}},1,false);
   if(wall){press('jump');hold=30}
@@ -40,6 +39,7 @@ RULES = r"""()=>{const G=game,T=32,K=G.K,o={};G.stop=true;G.god=false;const n=(k
  s.p.x=12.2*T;n(30);G.hit.jump=1;K.jump=1;n(30);K.jump=0;o.bigSmashes=s.L.g[0][8][12]==' ';
  s=fresh(0);n(20);e=foe(s,'hog');s.p.y=e.y-60;s.p.x=e.x;n(40,()=>e.ball);o.hogCurls=!!e.ball;n(12);s.p.x=e.x-60;s.p.vy=0;K.right=1;n(60,()=>e.vx>5);K.right=0;o.hogKicks=e.vx>5;
  for(const [lv,x,y] of [[0,80.6,8],[1,39.6,8]]){s=fresh(lv);s.p.x=x*T;s.p.y=y*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const a=s.p.l==1;s.p.x=(lv?32.6:109.6)*T;s.p.y=8.5*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);o['chimney'+lv]=a&&s.p.l==0;n(80,()=>s.p.gr);o['chimneyOut'+lv]=!s.p.dead&&!!s.p.gr}
+ for(const lv of [0,2,3,4]){s=fresh(lv);const L=s.L,[a,z]=L.hills[0];let d;for(let y=0;y<14;y++)L.g[0][y].forEach((c,x)=>{if(c=='H')d=[x,y]});L.ents.length=0;s.p.x=d[0]*T+5;s.p.y=(d[1]-2)*T;const up=n(120,()=>s.p.l==1&&s.p.gr);K.right=1;const off=n(600,()=>s.p.l==0&&s.p.gr);K.right=0;o['hill'+(lv+1)]=up&&off&&!s.p.dead}
  s=fresh(3);const pr=near(s,'press');s.p.x=pr.x+16;s.p.y=11*T;s.L.ents.splice(0,1e9,pr);n(200,()=>s.p.dead);o.pressHurts=!!s.p.dead;
  s=fresh(0);s.p.x=159*T;s.p.y=300;K.right=1;const sc=G.s.score;n(500,()=>G.s.L.th==1);K.right=0;o.nextLevel=G.s.L.th==1&&G.s.score>sc+5000;
  G.god=true;return o}"""
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         r = pg.evaluate(BOT.replace('PH', str(lv*37)), lv); print(json.dumps(r)); ok &= r['done']
     songs = pg.evaluate("Object.entries(game.songs).map(([k,s])=>[k,s.len,s.bar,s.len/s.bar,s.ch.length])"); print(songs)
     ok &= all(s[3] == s[4] for s in songs)
-    for n, v in {'woods':[0,12,11,0],'woods2':[0,41,11,0],'bonus':[0,99,11,1],'cave':[1,36,11,0],'cave_back':[1,73,8,1],'pine':[2,28,6,0],'pine2':[2,53,8,0],'toys':[3,38,11,0],'toys2':[3,104,10,0],'roofs':[4,31,7,0],'boss':[4,157,11,0]}.items():
+    for n, v in {'woods':[0,12,11,0],'woods2':[0,41,11,0],'bonus':[0,99,11,1],'cave':[1,36,11,0],'cave2':[1,72,11,0],'hill':[0,58,6,1],'hill3':[2,99,10,0],'hill5':[4,95,6,1],'pine':[2,28,6,0],'pine2':[2,53,8,0],'toys':[3,38,11,0],'toys2':[3,104,10,0],'roofs':[4,31,7,0],'boss':[4,157,11,0]}.items():
         pg.evaluate(VIEW, v); pg.screenshot(path=shots/f'{n}.png')
     rules = pg.evaluate(RULES); print(rules); ok &= all(rules.values())
     m = b.new_page(viewport={'width':390,'height':800}, has_touch=True, is_mobile=True); m.on('pageerror', lambda e: errs.append(str(e)))
