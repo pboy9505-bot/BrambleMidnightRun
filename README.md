@@ -14,11 +14,12 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 | Stomp in the air, enter a chimney | Down or S | Down |
 | Pause | P or Esc | Start |
 
-Phones show touch buttons. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
+Phones show touch buttons: turn the phone sideways for full screen, and slide your thumb between Run and Jump to press both. Add it to the home screen to play offline. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
 
 ## Files
 
 - `index.html`: the whole game. Levels are in the `LV` array and the music is in `SONGS`.
+- `sw.js`: offline support on the live site.
 - `fonts/`: Press Start 2P and Nunito, both under the SIL Open Font License.
 - `test/bot.py`: a Playwright bot that plays every level to the end. Run it after changing a level.
 
