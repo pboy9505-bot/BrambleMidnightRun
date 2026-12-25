@@ -44,4 +44,4 @@ The four suits also make Bramble big. A hit drops you from suit to big, then fro
 
 ## Music
 
-Traditional carols, arranged in code: Jingle Bells, God Rest Ye Merry Gentlemen, Deck the Halls, O Christmas Tree, Good King Wenceslas, Joy to the World, We Wish You a Merry Christmas.
+Traditional carols, arranged in code: Jingle Bells, God Rest Ye Merry Gentlemen, Deck the Halls, We Wish You a Merry Christmas.
