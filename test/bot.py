@@ -1,10 +1,10 @@
-"""Plays every level with a simple bot, checks reachability, and takes screenshots."""
+"""Beats both bosses with a simple bot, checks the rules of the game, and takes screenshots. route.py plays the levels."""
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parent.parent
 shots = root / 'shots'; shots.mkdir(exist_ok=True)
 BOT = r"""
-(lv)=>{const G=game,T=32,K=G.K,hit=G.hit;G.stop=true;G.god=true;G.falls.length=0;for(let i=0;i<PH;i++)G.step();G.start(lv);for(let i=0;i<140;i++)G.step();
+(lv)=>{const G=game,T=32,K=G.K,hit=G.hit;G.stop=true;G.god=true;G.falls.length=0;for(let i=0;i<PH;i++)G.step();G.start(lv);for(let i=0;i<140;i++)G.step();{const L=G.s.L;G.s.p.x=(L.arena[0]-5)*T;G.s.p.y=9*T;L.sw=true}
 let keyX=0,keyOn=0,last=0,stuck=0,maxx=0,f=0,hold=0;const log=[],press=k=>{hit[k]=1;K[k]=1};
 // predict where a jump or fall ends: dir is the held direction, up starts a jump
 const land=(s,dir,up)=>{const p=s.p,at=(l,x,r)=>{const c=G.at(l,x,r);return l==1&&c==' '&&r>7?G.at(0,x,r):c};let{x,y,vx,vy}=p,t=s.time,x0=x;const h=p.h;if(up)vy=-11.4-Math.abs(vx)*.16;
@@ -41,16 +41,16 @@ RULES = r"""()=>{const G=game,T=32,K=G.K,o={};G.stop=true;G.god=false;const n=(k
  s=fresh(0);s.p.x=13.2*T;s.L.ents.length=0;n(5);G.hit.jump=1;K.jump=1;n(40);K.jump=0;const c=near(s,'pow');if(c){c.x=s.p.x;c.y=s.p.y-4}n(40);o.cocoaGrows=G.s.p.pw==1&&G.s.p.h==30;
  s.p.x=12.2*T;n(30);G.hit.jump=1;K.jump=1;n(30);K.jump=0;o.bigSmashes=s.L.g[0][8][12]==' ';
  s=fresh(0);n(20);e=foe(s,'hog');s.p.y=e.y-60;s.p.x=e.x;n(40,()=>e.ball);o.hogCurls=!!e.ball;n(12);s.p.x=e.x-60;s.p.vy=0;K.right=1;n(60,()=>e.vx>5);K.right=0;o.hogKicks=e.vx>5;
- for(const [lv,x,y] of [[0,80.6,8],[2,39.6,8]]){s=fresh(lv);s.p.x=x*T;s.p.y=y*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const a=s.p.l==1;s.p.x=(lv?32.6:109.6)*T;s.p.y=8.5*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);o['chimney'+lv]=a&&s.p.l==0;n(80,()=>s.p.gr);o['chimneyOut'+lv]=!s.p.dead&&!!s.p.gr}
- s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const c0=G.s.clock,in0=s.p.l==1&&s.L.bt>700;n(300);const paused=G.s.clock==c0;n(700,()=>s.p.l==0);n(80,()=>s.p.gr);o.roomTimesOut=in0&&paused&&s.p.l==0&&!s.p.dead&&s.p.x>115*T;
- s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const lv0=G.s.lives;s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>95*T&&e.x<112*T).forEach(e=>e.dead=1);n(3);o.roomPerfect=G.s.lives==lv0+1;n(200,()=>s.p.l==0);o.roomSealed=s.p.l==0&&s.L.ents.some(e=>e.t=='flue'&&e.used);
+ for(const [lv,x,y] of [[0,160.6,8],[2,39.6,8]]){s=fresh(lv);s.p.x=x*T;s.p.y=y*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const a=s.p.l==1;s.p.x=(lv?32.6:189.6)*T;s.p.y=8.5*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);o['chimney'+lv]=a&&s.p.l==0;n(80,()=>s.p.gr);o['chimneyOut'+lv]=!s.p.dead&&!!s.p.gr}
+ s=fresh(0);s.p.x=160.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const c0=G.s.clock,in0=s.p.l==1&&s.L.bt>700;n(300);const paused=G.s.clock==c0;n(700,()=>s.p.l==0);n(80,()=>s.p.gr);o.roomTimesOut=in0&&paused&&s.p.l==0&&!s.p.dead&&s.p.x>195*T;
+ s=fresh(0);s.p.x=160.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const lv0=G.s.lives;s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>175*T&&e.x<192*T).forEach(e=>e.dead=1);n(3);o.roomPerfect=G.s.lives==lv0+1;n(200,()=>s.p.l==0);o.roomSealed=s.p.l==0&&s.L.ents.some(e=>e.t=='flue'&&e.used);
  // can a decent player clear a room in time? sweep it with simple left/right runs and jumps
- s=fresh(0);s.p.x=80.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const got0=()=>s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>95*T&&e.x<112*T);let best=99;
+ s=fresh(0);s.p.x=160.6*T;s.p.y=8*T;n(40,()=>s.p.flue);G.hit.down=1;n(2);const got0=()=>s.L.ents.filter(e=>e.t=='coal'&&e.l==1&&e.x>175*T&&e.x<192*T);let best=99;
  n(900,()=>{const p=s.p,cs=got0();best=Math.min(best,cs.length);if(s.L.full||p.l==0||!cs.length)return s.L.full||p.l==0;const c=cs.reduce((a,e)=>{const d=Math.abs(e.x-p.x)+Math.max(0,p.y-e.y)*.6;return d<a[0]?[d,e]:a},[1e9])[1],dx=c.x+8-p.x-11;K.right=dx>5?1:0;K.left=dx<-5?1:0;K.run=Math.abs(dx)>70?1:0;const up=cs.some(e=>e.y+16<p.y&&Math.abs(e.x+8-p.x-11-p.vx*12)<40);if(p.gr&&up){G.hit.jump=1;K.jump=1}else if(!up)K.jump=0;return false});K.right=K.left=K.run=K.jump=0;console.log('coal left',best);o.roomClearable=!!s.L.full;o.roomSpare=(s.L.bt/60).toFixed(1);
  for(const [k,want] of [['cocoa',0],['mitt',0],['bell',1000],['dust',1000]]){s=fresh(0);n(20);s.L.ents.length=0;const sc=G.s.score;s.L.ents.push({t:'pow',k,l:0,x:s.p.x,y:s.p.y-4,w:24,h:24,vx:0,vy:0,a:20});n(5);o['points_'+k]=G.s.score-sc==want&&(want||s.p.pw>0)}
  for(const lv of [0,1,4,5,6,9,11]){s=fresh(lv);const L=s.L,[a,z]=L.hills[0];let d;for(let y=0;y<14;y++)L.g[0][y].forEach((c,x)=>{if(c=='H')d=[x,y]});L.ents.length=0;s.p.x=d[0]*T+5;s.p.y=(d[1]-2)*T;const up=n(120,()=>s.p.l==1&&s.p.gr);K.right=1;const off=n(600,()=>s.p.l==0&&s.p.gr);K.right=0;o['hill'+(lv+1)]=up&&off&&!s.p.dead}
  s=fresh(6);const pr=near(s,'press');s.p.x=pr.x+16;s.p.y=11*T;s.L.ents.splice(0,1e9,pr);n(200,()=>s.p.dead);o.pressHurts=!!s.p.dead;
- s=fresh(0);s.p.x=159*T;s.p.y=300;K.right=1;const sc=G.s.score;n(500,()=>G.s.cur==1);K.right=0;o.nextLevel=G.s.cur==1&&G.s.score>sc+5000;
+ s=fresh(0);s.p.x=383*T;s.p.y=300;K.right=1;const sc=G.s.score;n(500,()=>G.s.cur==1);K.right=0;o.nextLevel=G.s.cur==1&&G.s.score>sc+5000;
  G.god=true;return o}"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1100,'height':620})
@@ -58,14 +58,12 @@ with sync_playwright() as p:
     pg.goto((root/'index.html').as_uri(), wait_until='load'); pg.wait_for_timeout(1500)
     pg.screenshot(path=shots/'title.png')
     ok = True
-    for lv in range(12):
+    for lv in (5, 11):
         r = pg.evaluate(BOT.replace('PH', str(lv*37)), lv); print(json.dumps(r)); ok &= r['done']
     songs = pg.evaluate("Object.entries(game.songs).map(([k,s])=>[k,s.len,s.bar,s.len/s.bar,s.ch.length])"); print(songs)
     ok &= all(s[3] == s[4] for s in songs)
-    for n, v in {'pond':[1,46,11,0],'crystal':[3,46,11,0],'crystal2':[3,93,11,0],'bliz':[5,27,11,0],'bliz_up':[5,62,11,0],'snowboss':[5,163,11,0],'music':[7,36,11,0],'music2':[7,82,11,0],'chase':[8,30,8,0],'aurora':[9,13,11,0],'cellar':[10,20,11,0],'cellar2':[10,75,11,0]}.items():
-        pg.evaluate(VIEW, v); pg.screenshot(path=shots/f'{n}.png')
     rules = pg.evaluate(RULES); print(rules); ok &= all(v for v in rules.values())
-    pg.evaluate("()=>{const G=game;G.god=true;G.start(0);for(let i=0;i<140;i++)G.step();const p=G.s.p;p.x=80.6*32;p.y=8*32;for(let i=0;i<40&&!p.flue;i++)G.step();G.hit.down=1;for(let i=0;i<150;i++)G.step();G.draw()}"); pg.screenshot(path=shots/'bonus.png')
+    pg.evaluate("()=>{const G=game;G.god=true;G.start(0);for(let i=0;i<140;i++)G.step();const p=G.s.p;p.x=160.6*32;p.y=8*32;for(let i=0;i<40&&!p.flue;i++)G.step();G.hit.down=1;for(let i=0;i<150;i++)G.step();G.draw()}"); pg.screenshot(path=shots/'bonus.png')
     for t in (120, 360, 560, 700, 830, 1040):
         pg.evaluate("t=>{game.stop=true;game.tell('intro',()=>{});for(let i=0;i<t;i++)game.step();game.draw()}", t); pg.screenshot(path=shots/f'story{t}.png')
     for t in (150, 330, 600):

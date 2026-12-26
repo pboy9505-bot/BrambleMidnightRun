@@ -18,7 +18,7 @@ with sync_playwright() as p:
     f = g.evaluate("""()=>{const G=game,S=G.SFX,h={};for(const k in S){const o=S[k];S[k]=a=>{h[k]=(h[k]||0)+1;return o(a)}}window.heard=h;G.god=true;G.start(0)}""")
     g.wait_for_timeout(2600); g.keyboard.down('ArrowRight')
     for _ in range(9): g.keyboard.down('Space'); g.wait_for_timeout(380); g.keyboard.up('Space'); g.wait_for_timeout(420)
-    g.keyboard.up('ArrowRight'); g.wait_for_timeout(2500); g.evaluate("game.s.p.l=0;game.s.p.vy=0;game.s.p.x=38.2*32;game.s.p.y=200"); g.wait_for_timeout(900); g.evaluate("game.s.p.x=49.2*32;game.s.p.y=250;game.s.p.vy=0"); g.wait_for_timeout(1200)
+    g.keyboard.up('ArrowRight'); g.wait_for_timeout(2500); g.evaluate("game.s.p.l=0;game.s.p.vy=0;game.s.p.x=118.2*32;game.s.p.y=200"); g.wait_for_timeout(900); g.evaluate("game.s.p.x=129.2*32;game.s.p.y=250;game.s.p.vy=0"); g.wait_for_timeout(1200)
     h = g.evaluate("window.heard"); print(h); ok &= all(h.get(k) for k in ('step','jump','land','coal','drum','launch'))
     # stand near each enemy without touching it: it must be heard on its own, then again when beaten
     v = g.evaluate("""()=>{const G=game,T=32,o={},h=window.heard;G.stop=true;G.god=true;const seen={};G.LV.forEach((l,i)=>{G.start(i);for(let k=0;k<140;k++)G.step();for(const e of G.s.L.ents)if(!(e.t in seen)&&'grump hog nut bat owl jack yeti fish boss'.includes(e.t)&&e.l==0)seen[e.t]=i});

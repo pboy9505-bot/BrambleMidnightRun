@@ -33,7 +33,7 @@ Santa waits somewhere in most levels and tosses you a power-up. In Sleigh Chase 
 
 ## Secrets
 
-There are 48 hidden areas: cracked floors to stomp through, brick vaults to smash into, sky paths above drums, high ledges, pits worth dropping into and chimney rooms. The stars beside the presents show how many a level has and how many you have found.
+There are 57 hidden areas: cracked floors to stomp through, brick vaults to smash into, sky paths above drums, high ledges, pits worth dropping into and chimney rooms. The stars beside the presents show how many a level has and how many you have found.
 
 ## Power-ups
 
@@ -48,14 +48,18 @@ There are 48 hidden areas: cracked floors to stomp through, brick vaults to smas
 | Stardust | Fly for a few seconds |
 | Magnet | Pulls coal toward you |
 
+Picking one up shows its name and how to use it. A bubble over Bramble repeats the button until you use it once, and the pause screen shows it again.
+
 The four suits also make Bramble big. A hit drops you from suit to big, then from big to small.
 
 ## Files
 
-- `index.html`: the whole game. Levels are in the `LV` array and the music is in `SONGS`.
+- `index.html`: the whole game. Levels are in the `LV` array, the longer stretches inside them are in `PART` and `MORE`, and the music is in `SONGS`.
 - `sw.js`: offline support on the live site.
 - `fonts/`: Press Start 2P and Nunito, both under the SIL Open Font License.
-- `test/bot.py`: a Playwright bot that plays every level to the end. Run it after changing a level.
+- `test/route.py`: finds a way through every level with no power-ups at walking speed, then plays it. Run it after changing a level.
+- `test/reach.py`: checks that every present and hidden area can be reached.
+- `test/bot.py`: beats both bosses and checks the rules.
 
 ## Music
 
