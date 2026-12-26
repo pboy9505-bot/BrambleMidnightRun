@@ -6,7 +6,7 @@ JS = r"""(lv)=>{const G=game,T=32,cv=document.getElementById('c'),c=cv.getContex
 const grab=(x,y,w,h)=>{const r=Math.random;Math.random=()=>.5;G.draw();Math.random=r;return c.getImageData(x,y,w,h).data};
 for(const t of ts){G.start(lv);for(let i=0;i<140;i++)G.step();const s=G.s,L=s.L;let e;if(t=='ball'){const j=L.ents.find(e=>e.t=='jack');if(!j)continue}else{e=L.ents.find(e=>e.t==t);if(!e)continue}
  let best=0,n=0;const src=t=='ball'?L.ents.find(e=>e.t=='jack'):e;
- for(let k=0;k<260;k++){s.p.x=Math.max(20,src.x-(t=='ball'?200:150));s.p.y=Math.min(340,src.y+src.h-24);s.p.vx=s.p.vy=0;s.p.l=src.l;s.p.inv=999;G.step();if(k%6||src.dead)continue;
+ for(let k=0;k<260;k++){s.p.x=Math.max(20,src.x-(t=='ball'?110:150));s.p.y=t=='ball'?src.y+src.h-s.p.h:Math.min(340,src.y+src.h-24);s.p.vx=s.p.vy=0;s.p.l=src.l;s.p.inv=999;G.step();if(k%6||src.dead)continue;
   s.cam.x=Math.max(0,src.x-cv.width/.75/2);s.cam.y=Math.max(-20,Math.min(18*T-360,src.y-180));s.p.y=-900;
   const box=o=>[Math.round((o.x-s.cam.x)*.75),Math.round((o.y-s.cam.y)*.75),Math.round(o.w*.75),Math.round(o.h*.75)];
   let o=e;if(t=='ball'){o=G.shots()[0];if(!o)continue}if(t=='fish'&&!e.up)continue;let[x,y,w,h]=box(o);h=Math.min(h,cv.height-Math.max(0,y));y=Math.max(0,y);if(x<0||x+w>cv.width||h<4)continue;
