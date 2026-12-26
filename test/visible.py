@@ -2,7 +2,7 @@
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parent.parent; ok = True
-JS = r"""(lv)=>{const G=game,T=32,cv=document.getElementById('c'),c=cv.getContext('2d'),out={},ts=['grump','hog','nut','bat','owl','jack','yeti','fish','boss','pend','press','ice','key','coal','gift','lamp','tree','sled','flue','ball'];G.stop=true;G.god=true;
+JS = r"""(lv)=>{const G=game,T=32,cv=document.getElementById('c'),c=cv.getContext('2d'),out={},ts=['grump','hog','nut','bat','owl','jack','yeti','fish','boss','pend','press','ice','key','coal','gift','lamp','tree','sled','flue','santa','deer','ball'];G.stop=true;G.god=true;
 const grab=(x,y,w,h)=>{const r=Math.random;Math.random=()=>.5;G.draw();Math.random=r;return c.getImageData(x,y,w,h).data};
 for(const t of ts){G.start(lv);for(let i=0;i<140;i++)G.step();const s=G.s,L=s.L;let e;if(t=='ball'){const j=L.ents.find(e=>e.t=='jack');if(!j)continue}else{e=L.ents.find(e=>e.t==t);if(!e)continue}
  let best=0,n=0;const src=t=='ball'?L.ents.find(e=>e.t=='jack'):e;

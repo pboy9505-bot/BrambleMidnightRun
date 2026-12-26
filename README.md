@@ -20,6 +20,17 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 
 Phones show touch buttons: turn the phone sideways for full screen, and slide your thumb between Run and Jump to press both. Add it to the home screen to play offline. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
 
+## Santa and his team
+
+Santa waits somewhere in most levels and tosses you a power-up. In Sleigh Chase he flies overhead and drops them. His reindeer join you when you touch them, fly beside you into later levels, and take one hit for you before flying home.
+
+| Reindeer | How they help |
+| --- | --- |
+| Dasher, Donner | Charge at enemies |
+| Comet, Blitzen | Zap enemies with lightning |
+| Prancer, Cupid | Gather coal for you |
+| Dancer, Vixen | Point out secret areas |
+
 ## Secrets
 
 There are 48 hidden areas: cracked floors to stomp through, brick vaults to smash into, sky paths above drums, high ledges, pits worth dropping into and chimney rooms. The stars beside the presents show how many a level has and how many you have found.
@@ -31,9 +42,9 @@ There are 48 hidden areas: cracked floors to stomp through, brick vaults to smas
 | Cocoa | Makes Bramble big: takes a hit and smashes gingerbread |
 | Mittens | Throw snowballs |
 | Skates | Dash through enemies and gingerbread, no slipping on ice |
-| Candy cane | Cling to walls and wall jump |
+| Ice pick | Cling to walls and wall jump |
 | Kite scarf | Double jump, then hold jump to glide |
-| Bell | Invincible for a few seconds |
+| Neon candy cane | Ten seconds of neon stripes, extra speed and no damage, with its own music |
 | Stardust | Fly for a few seconds |
 | Magnet | Pulls coal toward you |
 
@@ -65,4 +76,4 @@ Every level has its own tune and none is used twice. All are traditional or in t
 | 11 Soot Works | We Three Kings |
 | 12 Rooftop Ruckus | Joy to the World |
 
-Title: Good King Wenceslas. Intro: Silent Night. Ending: O Come All Ye Faithful. The two boss themes and the bonus room tune are original to this game.
+Title: Good King Wenceslas. Intro: Silent Night. Ending: O Come All Ye Faithful. The boss themes, the bonus room tune and the neon candy cane tune are original to this game.
