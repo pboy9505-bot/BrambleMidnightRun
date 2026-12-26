@@ -386,7 +386,14 @@ const LV=[
 let L,cur=0,mode='menu',P1={bell:0},coal=0,lives=5,time=0,cam={x:0,y:0},parts=[],shots=[],shake=0,fade=0,got=[],mix=0,msg='',done=0,cp=null,score=0,clock=0,combo=0,card=0;
 const live=()=>mode=='play'||mode=='card'||mode=='scene';
 const K={left:0,right:0,up:0,down:0,jump:0,fire:0,run:0},hit={};
-function load(i,keep){cur=i;L=LV[i].make();parts=[];shots=[];done=0;clock=240*60;const pw=keep?0:P1.pw||0,su=P1.suit;if(!keep){got=[];cp=null}
+// Coal is either walk-through (just off the floor) or clearly a jump (well above the antlers), never in between.
+const LOWCOAL=8,HIGHCOAL=74;
+function floorUnder(L,e){const x=Math.floor((e.x+8)/T);let f=null;for(let y=Math.floor((e.y+8)/T)+1;y<H;y++)if('#ISBGULTHKc<>=xyrn'.includes(L.g[e.l][y][x])){f=y*T;break}
+  for(const d of L.ents)if(d.t=='sled'&&d.l==e.l&&!d.dy){const a=Math.min(d.x0,d.x0+d.dx),b=Math.max(d.x0,d.x0+d.dx)+d.w;if(e.x+8>a&&e.x+8<b&&d.y0>e.y+8&&(f===null||d.y0<f))f=d.y0}return f}
+function settle(L){for(const e of L.ents)if(e.t=='coal'){const f=floorUnder(L,e);if(f===null)continue;const up=f-e.y-e.h;if(up<60)e.y=f-e.h-LOWCOAL;else if(up<HIGHCOAL)e.y=f-e.h-HIGHCOAL}}
+// what looks like a touch counts as a touch: reach up to the antlers for coal and presents
+const reach=p=>({x:p.x-4,y:p.y-(p.pw?18:14),w:p.w+8,h:p.h+(p.pw?18:14)});
+function load(i,keep){cur=i;L=LV[i].make();settle(L);parts=[];shots=[];done=0;clock=240*60;const pw=keep?0:P1.pw||0,su=P1.suit;if(!keep){got=[];cp=null}
   L.ents=L.ents.filter(e=>!(e.t=='gift'&&got.includes(e.id)));
   P1={x:64,y:300,w:22,h:30,vx:0,vy:0,l:0,d:1,pw:0,inv:0,gr:0,coy:0,buf:0,suit:'',mag:0,dash:0,dj:0,mitt:0,bell:0,dust:0,pound:0,run:0,dead:0,cd:0};
   P1.h=22;P1.y+=8;if(pw)grow(pw,su);
@@ -506,8 +513,8 @@ function step(){time++;
       let v=e.run?(e.wind>0?(e.wind--,0):Math.sign(e.vx||1)*4.3):e.vx;const s0=e.run?Math.sign(e.vx||1):0;e.vx=v;const q=move(e),ax=Math.floor(((v||s0)>0?e.x+e.w+2:e.x-2)/T),ay=Math.floor((e.y+e.h+4)/T),gone=q.floor&&!sol(at(e.l,ax,ay));
       if(q.wall||gone){if(e.run){e.run=0;e.st=80;e.vx=0;if(q.wall){shake=5;sfx('thud')}}else e.vx=-v}else if(e.run)e.vx=s0*(e.wind>0?.01:4.3);
       if(e.y>H*T)e.dead=1;foes.push(e);continue}
-    if(e.t=='coal'){if(same&&over(p,e)){e.dead=1;getCoal(1,e.x+8,e.y+8)}}
-    else if(e.t=='gift'){if(same&&over(p,e)){e.dead=1;getGift(e.id,e.x+13,e.y+13)}}
+    if(e.t=='coal'){if(same&&over(reach(p),e)){e.dead=1;getCoal(1,e.x+8,e.y+8)}}
+    else if(e.t=='gift'){if(same&&over(reach(p),e)){e.dead=1;getGift(e.id,e.x+13,e.y+13)}}
     else if(e.t=='lamp'){if(same&&!e.on&&over(p,e)){e.on=1;cp={x:e.x+4,y:e.y+32,l:e.l};sfx('lamp');puff(e.x+16,e.y+10,16,['#ffc94d','#fff']);pop(e.x+16,e.y-4,'OK')}}
     else if(e.t=='tree'){L.tree=e;if(same&&p.x+p.w>e.x+16){done=1;if(cur<LV.length-1)L.ents.push({t:'flee',l:0,x:e.x+130,y:12*T-74,w:70,h:74,a:0,vx:0});p.pound=0;song=null;sfx('tree')}}
     else if(e.t=='pow'){e.vy=Math.min(e.vy+.35,8);const v=e.vx,q=move(e);if(q.wall)e.vx=-v;if(same&&e.a>12&&over(p,e)){e.dead=1;sfx(e.k=='cocoa'?'grow':e.k);puff(e.x+12,e.y+12,14,['#ffc94d','#fff','#8fe3c6']);
@@ -819,7 +826,7 @@ function pads(){const p=[...(navigator.getGamepads?.()||[])].find(Boolean);if(!p
 /* ============ loop ============ */
 let last=0,acc=0;
 function frame(t){requestAnimationFrame(frame);if(game.stop)return;try{pads()}catch(e){}acc=Math.min(acc+(t-last),100);last=t;let n=0;while(acc>=1000/60){step();acc-=1000/60;n++}music();if(n)draw()}
-const game=window.game={step,draw,start,K,hit,falls:[],god:false,stop:false,solAt,BEAT,tell,intro,get tale(){return tale},renderSound,SFX,heard,shots:()=>shots,LV,get s(){return{time,cur,coal,score,clock,p:P1,L,mode,done,got,lives,cam}},at,sol,songs:SONGS};
+const game=window.game={step,draw,start,K,hit,falls:[],god:false,stop:false,solAt,BEAT,tell,intro,get tale(){return tale},floorUnder,renderSound,SFX,heard,shots:()=>shots,LV,get s(){return{time,cur,coal,score,clock,p:P1,L,mode,done,got,lives,cam}},at,sol,songs:SONGS};
 fit();menu();document.fonts&&document.fonts.load('8px Pixel');requestAnimationFrame(frame);
 }
 </script></body></html>
