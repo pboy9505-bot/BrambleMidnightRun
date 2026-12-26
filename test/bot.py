@@ -15,7 +15,7 @@ const land=(s,dir,up)=>{const p=s.p,at=(l,x,r)=>{const c=G.at(l,x,r);return l==1
   const r=Math.floor((y+h)/T);if(r>=17)return null;for(const xx of[x+3,x+19]){const c=at(p.l,Math.floor(xx/T),r);if(c=='x'||c=='y'){if(G.solAt(c,t)&&G.solAt(c,t+45))return x}else if(G.sol(c)||(c=='='&&pb<=r*T+.5))return x}
   for(const e of s.L.ents)if(e.t=='sled'&&e.l==p.l){const k=.5-.5*Math.cos(t*.017+(e.ph??e.a)),sx=e.x0+e.dx*k,sy=e.y0+e.dy*k;if(x+16>sx&&x+6<sx+e.w&&pb<=sy+9&&y+h>=sy)return x}}
  return null};
-for(;f<60*150;f++){const s=G.s,p=s.p,L=s.L;for(const e of L.ents)if(['bat','owl'].includes(e.t))e.dead=1;if(s.done||s.mode!='play')break;
+for(;f<60*300;f++){const s=G.s,p=s.p,L=s.L;for(const e of L.ents)if(['bat','owl'].includes(e.t))e.dead=1;if(s.done||s.mode!='play')break;
  const tx=p.x/T;K.left=0;K.right=1;if(p.gr)hold=0;if(hold>0)hold--;else K.jump=0;
  const boss=L.ents.find(e=>e.t=='boss'&&e.st!='nap');
  if(boss){const d=boss.x+35-p.x-11;K.right=d>8?1:0;K.left=d<-8?1:0;if(boss.kind){if(p.gr&&!boss.tm){K.right=K.left=0}if(p.gr&&Math.abs(d)<150){press('jump');hold=40}}else if(p.gr&&Math.abs(d)<110){press('jump');hold=26}G.step();continue}

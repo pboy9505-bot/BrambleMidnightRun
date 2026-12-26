@@ -20,6 +20,10 @@ Open `index.html`, or turn on GitHub Pages (Settings, Pages, deploy from `main`,
 
 Phones show touch buttons: turn the phone sideways for full screen, and slide your thumb between Run and Jump to press both. Add it to the home screen to play offline. Bounce on a green drum to reach the hill behind the main path. Chimney rooms last 15 seconds: grab every coal for an extra life.
 
+## Secrets
+
+There are 48 hidden areas: cracked floors to stomp through, brick vaults to smash into, sky paths above drums, high ledges, pits worth dropping into and chimney rooms. The stars beside the presents show how many a level has and how many you have found.
+
 ## Power-ups
 
 | Item | What it does |
