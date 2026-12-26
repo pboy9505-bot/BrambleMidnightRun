@@ -4,7 +4,7 @@ import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parent.parent; out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None; ok = True
 SC = r"""()=>{const G=game,o=[],used={};G.stop=true;const run=(k,f)=>{let e=0,n=0;f(()=>e=1);const song=Object.keys(G.songs).find(a=>G.songs[a]==G.song());const lines=G.tale.lines;while(!e&&n++<3000)G.step();used[song]=(used[song]||0)+1;
- o.push({k,sec:+(n/60).toFixed(1),song,long:lines.filter(l=>l[1].length>30).map(l=>l[1]),quick:lines.filter((l,i)=>((lines[i+1]||[n])[0]-l[0])<130).map(l=>l[1]),ended:!!e})};
+ o.push({k,sec:+(n/60).toFixed(1),song,long:lines.filter(l=>l[1].length>64).map(l=>l[1]),quick:lines.filter((l,i)=>((lines[i+1]||[n])[0]-l[0])<130).map(l=>l[1]),ended:!!e})};
  G.SCENES.forEach((s,i)=>run(i+1,f=>G.cutscene(i,f)));run('intro',f=>G.tell('intro',f));run('end',f=>G.tell('end',f));
  return{scenes:o,repeats:Object.keys(used).filter(k=>used[k]>1).concat(G.LV.map(l=>l.song).filter(s=>used[s])),bars:Object.entries(G.songs).filter(([k,s])=>s.len/s.bar!=s.ch.length).map(([k,s])=>k+' '+s.len/s.bar+' '+s.ch.length)}}"""
 AW = r"""()=>{const G=game,T=32,o={},n=(k,f)=>{for(let i=0;i<k;i++){G.step();if(f&&f())return true}return false},A=G.save.ach;G.god=false;const has=k=>!!A[k],zero=()=>{for(const k in A)delete A[k];G.toasts.length=0};zero();

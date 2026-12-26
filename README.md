@@ -4,7 +4,9 @@ A Christmas platformer that runs in any browser, on desktop or phone. Bramble th
 
 ## Story
 
-Bramble is the lamplighter of Pinefall, a snowy village. His best friend is Pip, the little candle who lights the Christmas tree. Old Soot is always cold, so on Christmas Eve he steals the presents and carries Pip off for warmth, and every tree goes dark. Each level ends at one of those trees: relight all twelve, catch Old Soot, and bring Pip home.
+Bramble lights the lamps in Pinefall. His best friend Pip is a candle, so Pip does the big Christmas tree. On Christmas Eve a grumpy lump of coal called Old Soot comes down the hill, takes the presents, takes Pip, and every tree in the valley goes out. There's one of those trees at the end of each level. Light all twelve and go get Pip.
+
+Why Old Soot did it comes out in the scenes between levels.
 
 ## Play
 
@@ -60,11 +62,15 @@ Picking one up shows its name and how to use it. A small bubble over Bramble sho
 
 The four suits also make Bramble big. A hit drops you from suit to big, then from big to small.
 
+## How it is drawn
+
+There are no image files. Every tree, tile and character is drawn as shapes in code at the screen's own resolution, then shaded, outlined and lit. If a device can't keep up, the game quietly draws a bit less finely.
+
 ## Files
 
 - `index.html`: the whole game. Levels are in the `LV` array, the longer stretches inside them are in `PART` and `MORE`, and the music is in `SONGS`.
 - `sw.js`: offline support on the live site.
-- `fonts/`: Press Start 2P and Nunito, both under the SIL Open Font License.
+- `fonts/`: Lilita One and Nunito, both under the SIL Open Font License.
 - `test/route.py`: finds a way through every level with no power-ups at walking speed, then plays it. Run it after changing a level.
 - `test/reach.py`: checks that every present and hidden area can be reached.
 - `test/traps.py`: looks for places Bramble can get into but not out of.
