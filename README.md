@@ -35,6 +35,14 @@ Santa waits somewhere in most levels and tosses you a power-up. In Sleigh Chase 
 
 There are 57 hidden areas: cracked floors to stomp through, brick vaults to smash into, sky paths above drums, high ledges, pits worth dropping into and chimney rooms. The stars beside the presents show how many a level has and how many you have found.
 
+## Story scenes
+
+A scene of about 20 seconds plays after each level: Old Soot carrying Pip on, and memories of how Bramble met Pip and what Old Soot used to be. Jump skips it. The Story button on the title screen replays any you have reached.
+
+## Awards and presents
+
+There are 20 awards, listed on the Awards screen. Presents are kept between games, five in each level, and unlock rewards on the Presents screen: a new coat for Bramble at 15, 30 and 45, and at all 60 the golden coat, Pip as a companion and a secret scene. Pip pulls in coal and takes one hit in each level. A level's button turns gold when you have all five.
+
 ## Power-ups
 
 | Item | What it does |
@@ -60,6 +68,7 @@ The four suits also make Bramble big. A hit drops you from suit to big, then fro
 - `test/route.py`: finds a way through every level with no power-ups at walking speed, then plays it. Run it after changing a level.
 - `test/reach.py`: checks that every present and hidden area can be reached.
 - `test/traps.py`: looks for places Bramble can get into but not out of.
+- `test/story.py`: runs every story scene and earns every award and reward.
 - `test/bot.py`: beats both bosses and checks the rules.
 
 ## Music
@@ -80,5 +89,8 @@ Every level has its own tune and none is used twice. All are traditional or in t
 | 10 Aurora Bridge | The First Noel |
 | 11 Soot Works | We Three Kings |
 | 12 Rooftop Ruckus | Joy to the World |
+
+The story scenes have their own carols, in order: O Come O Come Emmanuel, Away in a Manger, What Child Is This, O Little Town of Bethlehem, In the Bleak Midwinter, Angels We Have Heard on High, Ding Dong Merrily on High, Lo How a Rose, Up on the Housetop, Auld Lang Syne, Once in Royal David's City, and Go Tell It on the Mountain for the secret scene.
+
 
 Title: Good King Wenceslas. Intro: Silent Night. Ending: O Come All Ye Faithful. The boss themes, the bonus room tune and the neon candy cane tune are original to this game.

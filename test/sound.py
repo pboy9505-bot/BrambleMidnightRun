@@ -11,7 +11,7 @@ with sync_playwright() as p:
     quiet = {k: round(v['phone'],3) for k, v in r.items() if v['phone'] < (.05 if '_' in k else .02)}; loud = {k: round(v['pk'],2) for k, v in r.items() if v['pk'] > 1.2}  # before the limiter on the live output; mix.py checks the real peak
     print('quiet', quiet, 'loud', loud); print({k: (round(r[k]['pk'],2), round(r[k]['phone'],2), round(r[k]['len'],2)) for k in ('drum','launch','jump','stomp','coal','step','gust','slam')}); ok &= not quiet and not loud
     songs = g.evaluate("game.LV.map(l=>[l.name,l.song])"); print(*songs, sep='\n')
-    other = re.findall(r"play\((?:\w+(?:\.\w+)?\?)?'(\w+)'(?::'(\w+)')?\)", src); allp = [s[1] for s in songs] + [x for t in other for x in t if x]; print('other music', other)
+    other = re.findall(r"play\((?:\w+(?:\.\w+)?\?)?'(\w+)'(?::'(\w+)')?\)", src); allp = [s[1] for s in songs] + [x for t in other for x in t if x] + g.evaluate('game.SCENES.map(s=>s.song)'); print('other music', other)
     table = g.evaluate("Object.entries(game.songs).map(([k,s])=>[k,s.len/s.bar,s.ch.length,Object.values(s.at).every(n=>n[0]>100&&n[0]<1000),s.len*30/s.bpm])"); print(*table, sep='\n')
     ok &= len(set(allp)) == len(allp) and set(allp) == {t[0] for t in table} and all(t[1] == t[2] and t[3] for t in table); print('no song used twice:', len(set(allp)) == len(allp))
     # play level 1 for real and record which sounds fire
