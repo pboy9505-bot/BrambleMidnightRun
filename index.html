@@ -339,7 +339,7 @@ const LV=[
   L.row(0,104,8,'L');L.row(0,108,12,'rrrrrrrr');L.co(0,109,10,6);
   L.br=[104,108];L.lamp(0,117);L.f(0,120,10,2,2,'S');L.f(0,122,8,2,4,'S');L.row(0,125,6,'===');L.gift(0,129,3);L.row(0,128,6,'==');L.grump(0,126);L.co(0,130,9,4,1);
   L.hog(0,140);L.grump(0,146);L.grump(0,149);L.row(0,142,8,'BBBBB');L.box(0,144,4,'gift');L.bg=L.gifts++;L.box(0,138,8,'coals');L.box(0,151,8,'mitt');L.co(0,153,11,6);
-  L.sec(0,86,13,8,3);L.row(0,43,2,'======');L.co(0,43,1,4);L.item('life',0,48,1);L.sec(0,43,0,6,2);
+  L.sec(0,86,13,8,3);L.row(0,41,2,'======');L.co(0,41,1,4);L.item('life',0,48,1);L.sec(0,43,0,6,2);
   L.e('tree',0,161,6,{w:64,h:192});L.o=0;L.deer(34,'Dasher');L.santa(101,'cocoa');return L}},
 {name:'Skater Pond',song:'deck',make(){const L=mk(170);L.th=0;L.f(0,0,14,170,4,'~');
   for(const[a,b]of[[0,18],[22,40],[45,60],[64,82],[86,108],[112,128],[133,170]])L.gr(0,a,b,12,'I');
@@ -519,7 +519,7 @@ const PART={
  // three sleds in a row
  sleds:[50,(L,d)=>{L.gr(0,0,6);L.sled(0,6,12,5,0,3);L.row(0,15,10,'===');L.sled(0,19,11,6,0,3);L.row(0,29,9,'===');L.sled(0,33,11,5,0,3);L.gr(0,42,50);L.co(0,8,10,5);L.co(0,21,9,5);L.co(0,35,9,4);if(d)L.bat(0,24,6);if(d>1)L.bat(0,38,6)}],
  // drums bounce you up to a road in the sky, or stay low and fight through
- skyroad:[58,(L,d)=>{L.gr(0,0,58);L.row(0,7,11,'T');L.row(0,10,4,'==========');L.row(0,23,4,'========');L.row(0,34,5,'========');L.co(0,10,3,9);L.co(0,23,3,8);L.co(0,34,4,8);L.item(d>1?'life':'cocoa',0,41,4);L.f(0,14,10,2,2,'S');L.grump(0,18);L.hog(0,22);L.f(0,27,9,2,3,'S');L.nut(0,33);if(d)L.yeti(0,40);if(d>1)L.jack(0,48);if(d)L.bat(0,29,2.6);L.f(0,51,10,2,2,'S')}],
+ skyroad:[58,(L,d)=>{L.gr(0,0,58);L.row(0,9,11,'TT');L.row(0,10,4,'==========');L.row(0,23,4,'========');L.row(0,34,5,'========');L.co(0,10,3,9);L.co(0,23,3,8);L.co(0,34,4,8);L.item(d>1?'life':'cocoa',0,41,4);L.f(0,14,10,2,2,'S');L.grump(0,18);L.hog(0,22);L.f(0,27,9,2,3,'S');L.nut(0,33);if(d)L.yeti(0,40);if(d>1)L.jack(0,48);if(d)L.bat(0,29,2.6);L.f(0,51,10,2,2,'S')}],
  // stomp into a long tunnel, with its own enemies and a drum to get out, or run over the top
  tunnel:[56,(L,d)=>{L.gr(0,0,56);L.f(0,6,13,40,4,' ');L.row(0,8,12,'BB');L.f(0,43,12,2,1,' ');L.row(0,43,16,'TT');L.f(0,20,15,2,2,'S');L.f(0,31,15,2,2,'S');L.co(0,11,16,7);L.co(0,23,16,7);L.co(0,35,16,6);L.hog(0,26,16);L.grump(0,37,16);L.item(d>1?'life':'magnet',0,20.5,14);L.sec(0,6,13,36,4);
   L.grump(0,14);L.nut(0,22);if(d)L.hog(0,30);if(d>1)L.yeti(0,36);L.f(0,26,10,2,2,'S')}],
@@ -697,7 +697,7 @@ function step(){time++;if(toasts[0]&&['play','card','scene','map'].includes(mode
     if(vy0>4&&!p.pound&&!'TH'.includes(c[2]))sfx('land');if(vy0>7&&!p.pound)puff(cx,p.y+30,5,'#fff');
     for(const q of r.on)if(q[2]=='c'&&!L.cr[p.l+','+q[0]+','+q[1]])L.cr[p.l+','+q[0]+','+q[1]]={l:p.l,x:q[0],y:q[1],t:0},sfx('crack');
     if(c[2]=='H'&&vy0>1){const x1=(c[0]+3)*T+5;p.hop={t:0,x:p.x,y:p.y,x1,y1:7*T-p.h-1};p.gr=0;p.pound=0;p.coy=p.buf=0;p.jh=0;combo=0;L.bump[p.l+','+c[0]+','+c[1]]=10;sfx('launch')}
-    else if(c[2]=='T'){p.vy=K.jump||K.up||p.pound||c[1]>13?-16.5:-13.5;p.bo=1;combo=0;p.gr=0;p.pound=0;p.jh=0;L.bump[p.l+','+c[0]+','+c[1]]=10;sfx('drum')}
+    else if(c[2]=='T'){p.vy=-16.5;p.bo=1;combo=0;p.gr=0;p.pound=0;p.jh=0;L.bump[p.l+','+c[0]+','+c[1]]=10;sfx('drum')}
     else if(p.pound){let broke=0;for(const q of r.on)if('BGL'.includes(q[2]))broke|=bump(p.l,q[0],q[1],1);shake=7;sfx('pound');puff(cx,p.y+30,12,'#fff');for(const e of L.ents)if(e.l==p.l&&(e.t=='grump'||e.t=='hog'||e.t=='jack')&&Math.abs(e.x-p.x)<64&&Math.abs(e.y-p.y)<20)kill(e);if(broke){p.gr=0;p.pound=9}else p.pound=0}}
   if(!p.hop&&sol(at(p.l,Math.floor((p.x+11)/T),Math.floor((p.y+p.h/2)/T)))&&!r.floor)p.y-=4;
   if(at(p.l,Math.floor((p.x+11)/T),Math.floor((p.y+p.h-2)/T))=='^')die()
@@ -1313,7 +1313,7 @@ function scene(){const a=tale,t=++a.t,x0=a.x0,p=P1,tr=who('tree'),pip=who('pip')
 const ov=$('ov');
 function show(html,dim){ov.classList.remove('page');ov.innerHTML=html;ov.hidden=false;ov.classList.toggle('dim',!!dim);ov.classList.toggle('title',mode=='menu');document.body.classList.add('menu');fit();const b=ov.querySelector('button:not(:disabled)');b&&b.focus({preventScroll:true})}
 function menu(){mode='menu';time=0;fade=0;shake=0;parts=[];shots=[];mix=0;got=[];cp=null;L=mk(400);L.th=0;L.gr(0,0,400);cam={x:0,y:96};$('pause').hidden=true;play('king');
-  show(`<h1>Bramble's <br>Midnight Run</h1><div class="row"><button data-a="begin">Start</button>${save.seen?'<button data-a="story">Story</button>':''}<button data-a="awards">Awards</button><button data-a="rewards">Presents</button></div>`+(save.best?`<p>Best ${String(save.best).padStart(6,'0')}</p>`:'')+'<p class="keys kb">Arrows move &nbsp; Space jumps &nbsp; X runs and throws</p><p class="ver">Version 7</p>')}
+  show(`<h1>Bramble's <br>Midnight Run</h1><div class="row"><button data-a="begin">Start</button>${save.seen?'<button data-a="story">Story</button>':''}<button data-a="awards">Awards</button><button data-a="rewards">Presents</button></div>`+(save.best?`<p>Best ${String(save.best).padStart(6,'0')}</p>`:'')+'<p class="keys kb">Arrows move &nbsp; Space jumps &nbsp; X runs and throws</p><p class="ver">Version 8</p>')}
 // a reindeer in each coat, for the presents screen
 const coatPic=i=>spr('icoat'+i,46,64,c=>{const G=g;g=c;coatNow=i;body({x:12,y:30,h:30,vx:0,vy:0,gr:1,d:1,run:0,pw:1,big:1});g=G;coatNow=null}).toDataURL(),pic=(u,w=36)=>`<img src="${u}" width="${w}" alt="">`;
 const page=(name,html)=>{show(`<div class="head"><button data-a="menu">Back</button><h2>${name}</h2></div>`+html,1);ov.classList.add('page');ov.scrollTop=0};
