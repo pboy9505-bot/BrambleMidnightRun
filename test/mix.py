@@ -7,7 +7,7 @@ M = """([ms,voices])=>new Promise(r=>{const d=new Float32Array(2048),t0=performa
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport={'width':1000,'height':600}); c.add_init_script(TAP)
     g = c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e))); g.goto((root/'index.html').as_uri()); g.wait_for_timeout(300)
-    g.click('[data-a=begin]'); g.wait_for_timeout(500); g.keyboard.press('Space'); g.wait_for_timeout(2700)
+    g.click('[data-a=begin]'); g.wait_for_timeout(500); g.evaluate('game.start(0)'); g.wait_for_timeout(2700)
     g.evaluate("()=>{game.god=true;window.log=[];for(const k in game.SFX)if(/_(idle|see)$/.test(k)){const o=game.SFX[k];game.SFX[k]=a=>{log.push(performance.now());return o(a)}}window.all=[...game.s.L.ents]}")
     g.evaluate("game.s.L.ents.length=0"); music = g.evaluate(M, [6000, False]); print('music alone', music)
     for t in ('grump','hog','nut'):

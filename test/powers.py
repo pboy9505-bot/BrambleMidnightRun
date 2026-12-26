@@ -17,8 +17,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(); c = b.new_context(viewport={'width':1000,'height':600}); g = c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e)))
     url = (root/'index.html').as_uri(); g.goto(url); g.wait_for_timeout(300); r = g.evaluate(JS); print(r); ok &= all(r.values())
     g.evaluate("localStorage.removeItem('bramble3');localStorage.setItem('bramble2',JSON.stringify({open:5,gifts:[[0,1],[],[2],[],[4]],best:12300}))"); g.reload(); g.wait_for_timeout(300)
-    m = g.evaluate("[document.querySelectorAll('.lv:not(:disabled)').length,document.querySelector('.ov p').innerText]"); print('old save', m); ok &= m[0] == 12 and '012300' in m[1]
-    g.evaluate("localStorage.clear()"); g.reload(); g.wait_for_timeout(300); g.click('[data-a=begin]'); g.wait_for_timeout(900); a = g.evaluate("!!game.tale"); g.keyboard.press('Space'); g.wait_for_timeout(300); d = g.evaluate("[!!game.tale,game.s.mode]"); print('intro', a, 'skipped to', d); ok &= a and d[0] is False and d[1] == 'card'
+    m = g.evaluate("[game.save.open,document.querySelector('.ov p').innerText]"); print('old save', m); ok &= m[0] == 12 and '012300' in m[1]
+    g.evaluate("localStorage.clear()"); g.reload(); g.wait_for_timeout(300); g.click('[data-a=begin]'); g.wait_for_timeout(900); a = g.evaluate("!!game.tale"); g.keyboard.press('Space'); g.wait_for_timeout(300); d = g.evaluate("[!!game.tale,game.s.mode]"); print('intro', a, 'skipped to', d); ok &= a and d[0] is False and d[1] == 'map'
     g.reload(); g.wait_for_timeout(300); st = g.evaluate("!!document.querySelector('[data-a=story]')"); print('story button', st); ok &= st
     m = b.new_context(viewport={'width':740,'height':340}, has_touch=True, is_mobile=True).new_page(); m.goto(url); m.evaluate("localStorage.setItem('bramble3',JSON.stringify({open:12,gifts:Array.from({length:12},()=>[]),best:99,seen:1}))"); m.reload(); m.wait_for_timeout(500); m.screenshot(path=root/'shots/menu_land.png'); m.set_viewport_size({'width':390,'height':780}); m.wait_for_timeout(300); m.screenshot(path=root/'shots/menu_port.png')
     print(er); ok &= not er; b.close()

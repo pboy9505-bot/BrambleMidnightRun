@@ -50,7 +50,7 @@ RULES = r"""()=>{const G=game,T=32,K=G.K,o={};G.stop=true;G.god=false;const n=(k
  for(const [k,want] of [['cocoa',0],['mitt',0],['bell',1000],['dust',1000]]){s=fresh(0);n(20);s.L.ents.length=0;const sc=G.s.score;s.L.ents.push({t:'pow',k,l:0,x:s.p.x,y:s.p.y-4,w:24,h:24,vx:0,vy:0,a:20});n(5);o['points_'+k]=G.s.score-sc==want&&(want||s.p.pw>0)}
  for(const lv of [0,1,4,5,6,9,11]){s=fresh(lv);const L=s.L,[a,z]=L.hills[0];let d;for(let y=0;y<14;y++)L.g[0][y].forEach((c,x)=>{if(c=='H')d=[x,y]});L.ents.length=0;s.p.x=d[0]*T+5;s.p.y=(d[1]-2)*T;const up=n(120,()=>s.p.l==1&&s.p.gr);K.right=1;const off=n(600,()=>s.p.l==0&&s.p.gr);K.right=0;o['hill'+(lv+1)]=up&&off&&!s.p.dead}
  s=fresh(6);const pr=near(s,'press');s.p.x=pr.x+16;s.p.y=11*T;s.L.ents.splice(0,1e9,pr);n(200,()=>s.p.dead);o.pressHurts=!!s.p.dead;
- s=fresh(0);s.p.x=383*T;s.p.y=300;K.right=1;const sc=G.s.score;n(900,()=>{if(G.tale&&G.tale.t>45)G.hit.jump=1;return G.s.cur==1});K.right=0;o.nextLevel=G.s.cur==1&&G.s.score>sc+5000;
+ s=fresh(0);s.p.x=383*T;s.p.y=300;K.right=1;const sc=G.s.score;n(900,()=>{if((G.tale&&G.tale.t>45)||G.s.mode=='map')G.hit.jump=1;return G.s.cur==1});K.right=0;o.nextLevel=G.s.cur==1&&G.s.score>sc+5000;
  G.god=true;return o}"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1100,'height':620})

@@ -13,7 +13,7 @@ AW = r"""()=>{const G=game,T=32,o={},n=(k,f)=>{for(let i=0;i<k;i++){G.step();if(
  give(s,'bell');for(let i=0;i<5;i++)G.kill(foe(s,'grump',300));o.neon=has('neon');s=fresh(0);n(20);for(let i=0;i<4;i++)G.kill(foe(s,'grump',300));o.combo=has('combo');
  for(const k of['Dasher','Dancer','Prancer','Vixen','Comet','Cupid','Donner','Blitzen'])G.join(k,s.p.x,s.p.y);o.team=has('team');
  // the suit, and the reindeer, come through a scene into the next level
- s=fresh(0);s.L.ents.length=0;give(s,'kite');G.join('Comet',s.p.x,s.p.y);const end=s=>{const tr=G.LV[s.cur].make().ents.find(e=>e.t=='tree');s.p.x=tr.x-70;s.p.y=11*T;s.L.ents.length=0;s.L.ents.push(tr);G.K.right=1;n(700,()=>!!G.tale);G.K.right=0};end(s);o.sceneAfterLevel=!!G.tale&&G.tale.end===0;n(60);G.hit.jump=1;n(3);n(140);o.skips=!G.tale&&G.s.cur==1;o.keepsSuit=G.s.p.suit=='kite'&&!!G.s.p.pal&&G.s.p.pal.name=='Comet';o.first=has('first');o.safe=has('safe');o.fast=has('fast');o.notBare=!has('bare');
+ s=fresh(0);s.L.ents.length=0;give(s,'kite');G.join('Comet',s.p.x,s.p.y);const end=s=>{const tr=G.LV[s.cur].make().ents.find(e=>e.t=='tree');s.p.x=tr.x-70;s.p.y=11*T;s.L.ents.length=0;s.L.ents.push(tr);G.K.right=1;n(700,()=>!!G.tale);G.K.right=0};end(s);o.sceneAfterLevel=!!G.tale&&G.tale.end===0;n(60);G.hit.jump=1;n(3);o.mapNext=!G.tale&&G.s.mode=='map';n(600,()=>{G.hit.jump=1;return G.s.mode=='card'});n(140);o.skips=!G.tale&&G.s.cur==1;o.keepsSuit=G.s.p.suit=='kite'&&!!G.s.p.pal&&G.s.p.pal.name=='Comet';o.first=has('first');o.safe=has('safe');o.fast=has('fast');o.notBare=!has('bare');
  s=fresh(0);G.s.p.pw=0;s.L.ents.length=0;end(s);o.bare=has('bare');G.tale&&(n(60),G.hit.jump=1,n(3));
  s=fresh(0);n(20);const h0=has('safe');delete A.safe;s.L.ents.length=0;give(s,'cocoa');G.hurt();end(s);o.hitSpoilsSafe=h0&&!has('safe');n(60);G.hit.jump=1;n(3);
  for(const[lv,k]of[[5,'snow'],[11,'soot']]){s=fresh(lv);const b=s.L.ents.find(e=>e.t=='boss');b.st='wait';b.hp=.5;s.L.ents=s.L.ents.filter(e=>e==b);s.p.x=b.x+20;s.p.y=b.y-34;s.p.vy=6;n(12);o[k]=has(k)}
@@ -23,7 +23,7 @@ AW = r"""()=>{const G=game,T=32,o={},n=(k,f)=>{for(let i=0;i<k;i++){G.step();if(
  // presents and secrets
  G.save.gifts.forEach((a,i)=>G.save.gifts[i]=i==3?[0,1,2,3]:[0,1,2,3,4]);G.save.secs={};G.LV.forEach((l,i)=>G.save.secs[i]=[...Array(l.make().secs).keys()]);G.review();o.five=has('five');o.nosy=has('nosy');o.every=has('every');o.notAll=!has('all');G.save.sc=[...Array(10).keys()];
  s=fresh(3);o.noPipYet=!s.p.pip;s.got.push(4);end(s);o.half=(G.save.open=12,G.review(),has('half'));o.all=has('all');
- n(1400,()=>G.tale&&G.tale.end===11);o.secretScene=!!G.tale&&G.tale.end===11;n(60);G.hit.jump=1;n(3);n(140);o.onToFive=G.s.cur==4;o.pipJoins=!!G.s.p.pip;const p=G.s.p;p.inv=0;p.pw=0;p.pal=null;G.hurt();o.pipSaves=!p.dead;p.inv=0;G.hurt();o.onlyOnce=!!p.dead;
+ n(1400,()=>G.tale&&G.tale.end===11);o.secretScene=!!G.tale&&G.tale.end===11;n(60);G.hit.jump=1;n(3);n(600,()=>{G.hit.jump=1;return G.s.mode=='card'});G.save.pip=1;n(140);o.onToFive=G.s.cur==4;o.pipJoins=!!G.s.p.pip;const p=G.s.p;p.inv=0;p.pw=0;p.pal=null;G.hurt();o.pipSaves=!p.dead;p.inv=0;G.hurt();o.onlyOnce=!!p.dead;
  G.save.sc=[...Array(10).keys()];let e=0;G.cutscene(10,()=>e=1);n(3000,()=>e);o.tale=has('tale');
  s=fresh(11);s.L.ents.length=0;end(s);o.home=has('home')&&G.tale&&G.tale.end===true;o.awardsAll=Object.keys(G.AWARDS).filter(k=>!has(k));return o}"""
 with sync_playwright() as p:

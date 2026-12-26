@@ -11,7 +11,7 @@ for(const name of ['Prancer','Cupid']){s=fresh();G.join(name,s.p.x,s.p.y);const 
 for(const name of ['Dancer','Vixen']){for(const k in K)K[k]=0;G.start(0);n(140);s=G.s;const z=s.L.ents.find(e=>e.t=='secret');s.L.ents.splice(0,1e9,z);s.p.x=z.x-250;s.p.y=300;G.join(name,s.p.x,s.p.y);n(90);o[name]=s.p.pal.sees==z}
 s=fresh();G.join('Comet',s.p.x,s.p.y);s.p.pal.cd=999;const g=foe(s,'grump',4);n(3);o.takesTheHit=!s.p.dead&&!s.p.pal;
 s=fresh();const sa={t:'santa',l:0,x:s.p.x+30,y:12*T-56,w:40,h:56,k:'kite',a:0,vx:0,vy:0};s.L.ents.push(sa);n(3);const w=s.L.ents.find(e=>e.t=='pow');o.santaGives=!!w&&w.k=='kite';K.right=1;n(120,()=>s.p.suit=='kite');K.right=0;o.santaGiftUsable=s.p.suit=='kite';
-s=fresh();G.join('Cupid',s.p.x,s.p.y);s.p.x=159*T;s.p.y=300;s.L.ents.push({t:'tree',l:0,x:161*T,y:6*T,w:64,h:192,a:0});K.right=1;n(900,()=>{if(G.tale&&G.tale.t>45)G.hit.jump=1;return G.s.cur==1});K.right=0;n(140);o.followsToNextLevel=!!G.s.p.pal&&G.s.p.pal.name=='Cupid';
+s=fresh();G.join('Cupid',s.p.x,s.p.y);s.p.x=159*T;s.p.y=300;s.L.ents.push({t:'tree',l:0,x:161*T,y:6*T,w:64,h:192,a:0});K.right=1;n(900,()=>{if((G.tale&&G.tale.t>45)||G.s.mode=='map')G.hit.jump=1;return G.s.cur==1});K.right=0;n(140);o.followsToNextLevel=!!G.s.p.pal&&G.s.p.pal.name=='Cupid';
 G.god=true;const where=G.LV.map((l,i)=>{const L=l.make(),b=Object.entries(L.inb).filter(([k,v])=>v=='bell').map(([k])=>+k.split(',')[1]),end=L.ents.find(e=>e.t=='tree').x/T;return[i+1,b.map(x=>[Math.round(100*x/end)+'%',L.ents.filter(e=>e.l==0&&['grump','hog','nut','jack','yeti','bat','owl','fish'].includes(e.t)&&e.x/T>x&&e.x/T<x+60).length+' foes ahead'].join(' ')).join(', '),['santa','deer','sleigh'].filter(t=>L.ents.some(e=>e.t==t)).join('+')]});
 return[o,where]}"""
 with sync_playwright() as p:
