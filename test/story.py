@@ -36,6 +36,13 @@ with sync_playwright() as p:
             for t in (180, 460, 740, 1080): g.evaluate("([i,t])=>{game.stop=true;game.cutscene(i,()=>{});for(let k=0;k<t;k++)game.step();game.draw()}", [i, t]); g.screenshot(path=out/f'sc{i+1}_{t}.png')
         for t in (300, 520, 760, 1040): g.evaluate("t=>{game.tell('end',()=>{});for(let k=0;k<t;k++)game.step();game.draw()}", t); g.screenshot(path=out/f'sc13_{t}.png')
     a = g.evaluate(AW); print(a); ok &= a.pop('awardsAll') == [] and all(a.values())
+    # friends: each shows up at the right number of presents, looks different, and leaves the story to Bramble
+    f = g.evaluate(r"""()=>{const G=game,S=G.save,o={},n=k=>{while(k--)G.step()},T=32,cv=document.getElementById('c'),look=()=>{G.draw();const k=cv.height/360,p=G.s.p,x=(p.x-Math.max(0,G.s.cam.x)-14)*k,y=(p.y-G.s.cam.y-26)*k,d=cv.getContext('2d').getImageData(x,y,50*k,58*k).data;let h=0;for(let i=0;i<d.length;i+=4)h=(h*31+d[i]*3+d[i+1]*5+d[i+2])>>>0;return h};
+      const won=(had,add)=>{S.gifts.forEach((a,i)=>S.gifts[i]=[]);for(let i=0;i<had;i++)S.gifts[1+(i/5|0)].push(i%5);G.start(0);n(140);G.toasts.length=0;for(let i=0;i<add;i++)G.s.got.push(i);G.win();const r=G.toasts.filter(t=>t.who).map(t=>t.who);G.toasts.length=0;return r.join()};
+      o.at14=won(13,1)=='';o.at15=won(14,1)=='1';o.at30=won(28,3)=='2';o.at45=won(44,1)=='3';o.again=won(20,2)=='';
+      S.gifts.forEach((a,i)=>S.gifts[i]=[0,1,2,3,4]);const seen=new Set();for(let w=0;w<5;w++){S.coat=w;G.start(0);n(150);G.s.p.x=300;seen.add(look())}o.allDifferent=seen.size==5;
+      S.coat=4;G.cutscene(3,()=>{});n(5);o.storyBramble=G.herd()[1]=='Bramble';G.start(0);n(3);o.playsAs=G.herd()[1]=='Butterscotch';
+      S.gifts.forEach((a,i)=>S.gifts[i]=[]);o.lockedFallsBack=G.herd()[1]=='Bramble';return o}"""); print('friends', f); ok &= all(f.values())
     # an old save opens, and the pages fit a phone
     g.evaluate("localStorage.setItem('bramble3',JSON.stringify({open:7,gifts:[[0,1,2,3,4],[0,1],[],[],[2],[],[],[],[],[],[],[]],best:12300,seen:1,secs:{0:[0,1]}}))"); g.reload(); g.wait_for_timeout(400)
     old = g.evaluate("[game.save.open,game.save.gifts[0].length,Object.keys(game.save.ach).sort().join(),game.toasts.length]"); print('old save', old); ok &= old == [7, 5, 'first,five,half', 0]

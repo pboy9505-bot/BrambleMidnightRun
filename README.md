@@ -47,7 +47,7 @@ A scene of about 20 seconds plays after each level: Old Soot carrying Pip on, an
 
 ## Awards and presents
 
-There are 20 awards, listed on the Awards screen. Presents are kept between games, five in each level, and unlock rewards on the Presents screen: a new coat for Bramble at 15, 30 and 45, and at all 60 the golden coat, Pip as a companion and a secret scene. Pip pulls in coal and takes one hit in each level. A level's stop on the map turns gold when you have all five.
+There are 20 awards, listed on the Awards screen. Presents are kept between games, five in each level, and unlock rewards on the Presents screen: Bramble's friends Figgy at 15, Nutmeg at 30 and Tinsel at 45, and at all 60 Butterscotch, Pip as a companion and a secret scene. They all run and jump the same, and what they wear changes colour with the power-up. The story scenes always show Bramble. Pip pulls in coal and takes one hit in each level. A level's stop on the map turns gold when you have all five.
 
 ## Power-ups
 
