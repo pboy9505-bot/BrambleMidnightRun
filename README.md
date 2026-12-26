@@ -48,7 +48,7 @@ There are 57 hidden areas: cracked floors to stomp through, brick vaults to smas
 | Stardust | Fly for a few seconds |
 | Magnet | Pulls coal toward you |
 
-Picking one up shows its name and how to use it. A bubble over Bramble repeats the button until you use it once, and the pause screen shows it again.
+Picking one up shows its name and how to use it. A small bubble over Bramble shows the button. Both go after a second and a half, and the pause screen shows them again.
 
 The four suits also make Bramble big. A hit drops you from suit to big, then from big to small.
 
@@ -59,6 +59,7 @@ The four suits also make Bramble big. A hit drops you from suit to big, then fro
 - `fonts/`: Press Start 2P and Nunito, both under the SIL Open Font License.
 - `test/route.py`: finds a way through every level with no power-ups at walking speed, then plays it. Run it after changing a level.
 - `test/reach.py`: checks that every present and hidden area can be reached.
+- `test/traps.py`: looks for places Bramble can get into but not out of.
 - `test/bot.py`: beats both bosses and checks the rules.
 
 ## Music
