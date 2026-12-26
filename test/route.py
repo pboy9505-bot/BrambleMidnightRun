@@ -6,8 +6,8 @@ root = pathlib.Path(__file__).resolve().parent.parent
 JS = r"""([lv,budget])=>{const G=game,T=32,K=G.K,hit=G.hit;G.stop=true;G.god=true;G.falls.length=0;G.start(lv);for(let i=0;i<140;i++)G.step();
 const FOES=['grump','hog','nut','bat','owl','jack','yeti','fish','ice','press','pend'];let L;const fresh=()=>{L=G.s.L;L.auto=0;L.ents.splice(0,1e9,...L.ents.filter(e=>!FOES.includes(e.t)&&e.t!='boss'));if(L.gate){for(let y=0;y<12;y++)for(let x=L.gate[0];x<L.gate[0]+L.gate[1];x++)L.g[0][y][x]=' ';L.arena=null;L.gate=null}};fresh();const w=22,at=(l,x,y)=>G.at(l,x,y),full=c=>'#ISBGULTHKc<>xy'.includes(c)||(c=='r'&&L.sw)||(c=='n'&&!L.sw);const log=[];
 // one jump or step-off; returns where it lands
-const fly=(s,dir,hold,h)=>{let x=s.x,y=s.y+22-h,vx=dir*3.47,vy=s.drum?-16.5:hold?-11.4-Math.abs(vx)*.16:0,l=s.l;const bumps=[];let key=0,edge=0;
- for(let t=1;t<230;t++){vy=Math.min(vy+(vy<0?((t<hold||s.drum)?.42:.95):.56),10.5);const W=l==0&&L.winds.find(a=>x+11>a[0]*T&&x+11<a[1]*T+T);if(W){if(W[3]&&y>W[4]*T)vy=Math.max(vy-1.05,-6.5);if(W[2])x+=W[2]}
+const fly=(s,dir,hold,h)=>{let x=s.x,y=s.y+22-h,vx=dir*3.47,vy=s.drum?-16.5:hold?-11.4-Math.abs(vx)*.16:0,l=s.l;const bumps=[];let key=0,edge=0,bo=0;
+ for(let t=1;t<230;t++){vy=Math.min(vy+(vy<0?((t<hold||s.drum||bo)?.42:.95):.56),10.5);if(vy>=0)bo=0;const W=l==0&&L.winds.find(a=>x+11>a[0]*T&&x+11<a[1]*T+T);if(W){if(W[3]){const v=Math.max(-7.5,Math.min(2,(W[4]*T-y)*.14));bo=1;if(vy>v)vy=Math.max(v,vy-1.6)}if(W[2])x+=W[2]}
   x+=vx;if(vx){const tx=Math.floor((vx>0?x+w-.01:x)/T);for(let r=Math.floor(y/T);r<=Math.floor((y+h-.01)/T);r++)if(full(at(l,tx,r))){x=vx>0?tx*T-w:(tx+1)*T;break}}const A=Math.floor(x/T),B=Math.floor((x+w-.01)/T);
   const pb=y+h;y+=vy;for(const k of keys)if(Math.abs(k.x+13-x-11)<22&&Math.abs(k.y+13-y-h/2)<26)key=1;
   if(vy<0){const r=Math.floor(y/T);let c=null;for(let X=A;X<=B;X++)if(full(at(l,X,r))&&(c===null||Math.abs(X*T+16-x-11)<Math.abs(c*T+16-x-11)))c=X;if(c!==null){const X=c;if(at(l,X,r)=='L')bumps.push([X,r]);y=(r+1)*T;vy=0}continue}

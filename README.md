@@ -79,6 +79,7 @@ There are no image files. Every tree, tile and character is drawn as shapes in c
 - `test/reach.py`: checks that every present and hidden area can be reached.
 - `test/traps.py`: looks for places Bramble can get into but not out of.
 - `test/drums.py`: bounces on every drum to check that it reaches everything it should, whether or not Jump is held.
+- `test/wind.py`: crosses every updraft every sensible way, to check the wind always carries Bramble over.
 - `test/map.py`: walks the whole map by keys, taps and thumb buttons.
 - `test/story.py`: runs every story scene and earns every award and reward.
 - `test/bot.py`: beats both bosses and checks the rules.

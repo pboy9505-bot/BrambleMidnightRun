@@ -691,7 +691,7 @@ function step(){time++;if(toasts[0]&&['play','card','scene','map'].includes(mode
   if(p.dash>0&&!p.pound){p.vx=p.d*8.4;p.vy=0;if(time%2)puff(p.x+11,p.y+p.h-4,1,['#bfe6ff','#fff'])}
   if(hit.fire&&p.mitt&&p.cd<=0){p.hint='';p.cd=18;shots.push({x:p.x+11+p.d*14,y:p.y+4,w:12,h:12,vx:p.d*7+p.vx*.3,vy:-1,l:p.l,t:90});sfx('throw')}
   if(hit.fire&&p.suit=='skate'&&p.cd<=0&&!p.pound){p.hint='';p.dash=17;p.cd=44;sfx('dash')}
-  const W=!p.hop&&p.l==0&&L.winds.find(w=>p.x+11>w[0]*T&&p.x+11<w[1]*T+T);if(W){if(time%22==0)sfx('gust');if(W[3]&&p.y>W[4]*T&&!p.pound)p.vy=Math.max(p.vy-1.05,-6.5);if(W[2]){const a=p.vx,b=p.vy,y=p.y;p.vx=W[2];p.vy=0;p.y-=.5;move(p);p.y=y;p.vx=a;p.vy=b}}
+  const W=!p.hop&&p.l==0&&L.winds.find(w=>p.x+11>w[0]*T&&p.x+11<w[1]*T+T);if(W){if(time%22==0)sfx('gust');if(W[3]&&!p.pound){/* up fast, then float at the top instead of bobbing */const v=clamp((W[4]*T-p.y)*.14,-7.5,2);p.bo=1;if(p.vy>v)p.vy=Math.max(v,p.vy-1.6)}if(W[2]){const a=p.vx,b=p.vy,y=p.y;p.vx=W[2];p.vy=0;p.y-=.5;move(p);p.y=y;p.vx=a;p.vy=b}}
   const px=p.x,pb=p.y+p.h,vy0=p.vy,dashing=p.dash>0,r=p.hop?hop(p):move(p);if(p.l==1&&!p.hop&&!room(p)&&!L.hills.some(([a,b])=>p.x+11>=a*T&&p.x+11<b*T))p.l=0;p.gr=0;
   if(r.wall&&dashing){const tx=Math.floor((p.d>0?p.x+p.w+3:p.x-3)/T);let n=0;for(let y=Math.floor(p.y/T);y<=Math.floor((p.y+p.h-1)/T);y++)if(at(p.l,tx,y)=='B'){bump(p.l,tx,y,1);n=1}if(!n)p.dash=0}
   if(r.ceil)bump(p.l,r.ceil[0],r.ceil[1]);
@@ -1331,7 +1331,7 @@ function scene(){const a=tale,t=++a.t,x0=a.x0,p=P1,tr=who('tree'),pip=who('pip')
 const ov=$('ov');
 function show(html,dim){ov.classList.remove('page');ov.innerHTML=html;ov.hidden=false;ov.classList.toggle('dim',!!dim);ov.classList.toggle('title',mode=='menu');document.body.classList.add('menu');fit();const b=ov.querySelector('button:not(:disabled)');b&&b.focus({preventScroll:true})}
 function menu(){mode='menu';time=0;fade=0;shake=0;parts=[];shots=[];mix=0;got=[];cp=null;L=mk(400);L.th=0;L.gr(0,0,400);cam={x:0,y:96};$('pause').hidden=true;play('king');
-  show(`<h1>Bramble's <br>Midnight Run</h1><div class="row"><button data-a="begin">Start</button>${save.seen?'<button data-a="story">Story</button>':''}<button data-a="awards">Awards</button><button data-a="rewards">Presents</button></div>`+(save.best?`<p>Best ${String(save.best).padStart(6,'0')}</p>`:'')+'<p class="keys kb">Arrows move &nbsp; Space jumps &nbsp; X runs and throws</p><p class="ver">Version 9</p>')}
+  show(`<h1>Bramble's <br>Midnight Run</h1><div class="row"><button data-a="begin">Start</button>${save.seen?'<button data-a="story">Story</button>':''}<button data-a="awards">Awards</button><button data-a="rewards">Presents</button></div>`+(save.best?`<p>Best ${String(save.best).padStart(6,'0')}</p>`:'')+'<p class="keys kb">Arrows move &nbsp; Space jumps &nbsp; X runs and throws</p><p class="ver">Version 10</p>')}
 // a reindeer in each coat, for the presents screen
 const coatPic=i=>spr('icoat'+i,62,68,c=>{const G=g;g=c;coatNow=i;body({x:17,y:34,h:30,vx:0,vy:0,gr:1,d:1,run:0,pw:1,big:1});g=G;coatNow=null}).toDataURL(),pic=(u,w=36)=>`<img src="${u}" width="${w}" alt="">`;
 const page=(name,html)=>{show(`<div class="head"><button data-a="menu">Back</button><h2>${name}</h2></div>`+html,1);ov.classList.add('page');ov.scrollTop=0};
